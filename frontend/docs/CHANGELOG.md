@@ -76,3 +76,11 @@
   - `tests/integration/ui-primitives.test.tsx`, `tests/integration/ui-forms-and-modal.test.tsx`
   - `docs/FILE_CATALOG.md`, `docs/DESIGN_SYSTEM.md`, `docs/README.md`, `docs/CHANGELOG.md`
 - **Verificación:** `pnpm test` (ESLint `--max-warnings=0`, Prettier, `tsc --noEmit` y Vitest con guardias arquitectónicos + `axe-core`), `pnpm build` y `pnpm test:e2e`.
+
+## [2026-12-10] Regla #8 — Commit Obligatorio al Finalizar Cada Tarea
+
+- **Resumen:** Se incorporó la Regla #8 en `AGENTS.md` (y su punto correspondiente en el Checklist Pre-Entrega) para exigir un commit atómico en Git limitado a `frontend/` una vez terminada, documentada y verificada cada tarea, siguiendo el formato Conventional Commits + Gitmoji del repositorio y manteniendo `git push` solo bajo solicitud explícita del usuario.
+- **Archivos creados/actualizados:**
+  - `AGENTS.md`
+  - `docs/CHANGELOG.md`
+- **Verificación:** `pnpm test` (ESLint `--max-warnings=0`, Prettier `--check .`, `tsc --noEmit` y Vitest con guardias `max-lines`, `module-boundaries` y `docs-sync`).

@@ -120,7 +120,19 @@ Dirección estricta de dependencias (validada por `tests/architecture/module-bou
 
 ---
 
-## 8. Skills Instaladas en `.agents/skills/`
+## 8. Regla #8 — Commit Obligatorio al Terminar Cada Tarea
+
+**Toda tarea, slice o fase completada debe quedar registrada en un commit atómico en Git antes de darla por finalizada:**
+
+1. **Momento del commit:** Crea el commit únicamente después de haber implementado el cambio, actualizado `docs/` (Regla #2) y verificado que `pnpm test` (y `pnpm build` / `pnpm test:e2e` cuando corresponda) pasan con **0 errores y 0 warnings**.
+2. **Prohibido commitear estado roto o incompleto:** Nunca hagas commit con tests fallando, formato pendiente o documentación desactualizada.
+3. **Alcance estricto en `frontend/`:** Revisa `git status` antes de commitear y agrega únicamente archivos dentro de `frontend/`, excluyendo secretos (`.env`, `.env.local`) y archivos ajenos a `frontend/`.
+4. **Formato del mensaje:** Usa Conventional Commits con Gitmoji coherente con el historial del repositorio (`<tipo>: :<emoji>: <resumen claro en imperativo>`, ej. `feat: :sparkles: ...`, `fix: :bug: ...`, `test: :white_check_mark: ...`, `docs: :memo: ...`, `refactor: :recycle: ...`).
+5. **Solo commit local por defecto:** Ejecuta `git commit` automáticamente al terminar cada tarea, pero **no ejecutes `git push`** salvo que el usuario lo solicite explícitamente.
+
+---
+
+## 9. Skills Instaladas en `.agents/skills/`
 
 Antes de ejecutar tareas en su área respectiva, lee el `SKILL.md` correspondiente dentro de `frontend/.agents/skills/`:
 
@@ -141,7 +153,7 @@ Antes de ejecutar tareas en su área respectiva, lee el `SKILL.md` correspondien
 
 ---
 
-## 9. Checklist Pre-Entrega (Definition of Done)
+## 10. Checklist Pre-Entrega (Definition of Done)
 
 Antes de reportar cualquier tarea como completada, verifica que:
 
@@ -151,6 +163,7 @@ Antes de reportar cualquier tarea como completada, verifica que:
 - [ ] Se respetan las fronteras de dependencias entre `app`, `features`, `domain`, `shared` y `lib`.
 - [ ] `pnpm test` pasa con **0 errores y 0 warnings** (ESLint + Prettier + `tsc` + Vitest, incluyendo `tests/architecture/`), y `pnpm test:e2e` pasa cuando haya cambios de UI/rutas.
 - [ ] Actualizaste `docs/FILE_CATALOG.md`, el doc de feature/flujo correspondiente y `docs/CHANGELOG.md`.
+- [ ] Creaste un commit limpio y atómico en Git (limitado a `frontend/`) con los cambios verificados de la tarea (sin `git push` automático salvo indicación del usuario).
 
 <!-- BEGIN:nextjs-agent-rules -->
 
