@@ -85,6 +85,17 @@
   - `docs/CHANGELOG.md`
 - **Verificación:** `pnpm test` (ESLint `--max-warnings=0`, Prettier `--check .`, `tsc --noEmit` y Vitest con guardias `max-lines`, `module-boundaries` y `docs-sync`).
 
+## [2026-12-10] Fase 5 — Feature Discover (`swipe deck` Ordenado por Compatibilidad)
+
+- **Resumen:** Se implementó el módulo completo `src/features/discover/` y la ruta `/discover` mediante TDD desde el POV del usuario final, con ordenamiento estricto descendente por `% Match`, gestos táctiles con Framer Motion (`drag="x"`, `useMotionValue`, `useTransform`, `SPRING_CARD`), botones accesibles (`Pass`, `Details`, `Like`), atajos de teclado protegidos (`ArrowLeft`, `ArrowRight`, `ArrowUp`), panel lateral de desglose en 4 dimensiones, barra de filtros por residencia Etown/año/puntaje mínimo, modal accesible de perfil completo con restauración de foco, modal de celebración de Match Mutuo hacia `/chat/[matchId]`, y soporte de `MotionValue`/`useTransform` en `tests/setup/motion-mock.tsx`.
+- **Archivos creados/actualizados:**
+  - `src/features/discover/{index.ts,types.ts,utils/habit-labels.ts,hooks/use-discover-deck.ts}`
+  - `src/features/discover/components/{discover-workspace,discover-filters-bar,swipe-deck,candidate-card,compatibility-breakdown-panel,candidate-detail-modal,match-celebration-modal}.tsx`
+  - `src/app/(main)/discover/page.tsx`
+  - `tests/setup/motion-mock.tsx`, `tests/integration/discover.flow.test.tsx`
+  - `docs/FILE_CATALOG.md`, `docs/features/discover.md`, `docs/README.md`, `docs/CHANGELOG.md`
+- **Verificación:** `pnpm test` (ESLint `--max-warnings=0`, Prettier `--check .`, `tsc --noEmit`, Vitest con `axe-core` y guardias arquitectónicos), `pnpm build` y `pnpm test:e2e`.
+
 ## [2026-12-10] Fase 4 — Repositorios (Mock/HTTP), AppShell, Auth `@etown.edu` y Onboarding (TDD)
 
 - **Resumen:** Se implementó la capa desacoplada de repositorios (`mock` con persistencia segura y `http` tipado contra `docs/API_CONTRACT.md`), `SessionProvider` en el layout raíz, el shell de navegación responsivo (`AppShell`, `SidebarNav`, `BottomNav`), el flujo completo de verificación exclusiva `@etown.edu` + OTP (`/login` y `AuthGate` para rutas protegidas) y el wizard guiado de onboarding de 6 pasos (`/onboarding`). También se estabilizó la caché por tag en `tests/setup/motion-mock.tsx` para evitar desmontajes durante escritura controlada en tests de formularios animados, se configuró el reporter de Playwright en `playwright.config.ts` (`[['list'], ['html', { open: 'never' }]]`) y se ajustó `--color-match-high` a `#047857` para garantizar contraste WCAG 2 AA sobre botones `match`.

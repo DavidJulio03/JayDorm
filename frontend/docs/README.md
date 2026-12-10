@@ -49,6 +49,6 @@ Cada modificación en `frontend/` requiere obligatoriamente actualizar en el mis
 
 ## Estado Actual del Proyecto
 
-- **Fase actual:** Fase 4 completada — Capa de repositorios (`mock` y `http`), `SessionProvider`, shell responsivo (`AppShell`, `SidebarNav`, `BottomNav`), autenticación `@etown.edu` (`/login`, `AuthGate`) y wizard de onboarding de 6 pasos (`/onboarding`) implementados y verificados bajo TDD estricto + Playwright E2E.
-- **Siguiente fase:** Fase 5 — Feature `discover` (`/discover`: _swipe deck_ ordenado por compatibilidad con Framer Motion, filtros y modal de match/detalle).
-- **Módulos pendientes (`src/features/`):** `discover`, `matches`, `chat`, `profile` en estado `[Planificado]` hasta Fases 5–7.
+- **Fase actual:** Fase 5 completada — Feature `discover` (`/discover`) implementado bajo TDD estricto con _swipe deck_ en Framer Motion, ranking descendente por `% Match`, desglose de 4 dimensiones, filtros Etown, atajos de teclado accesibles, modal de detalle y celebración de Match Mutuo.
+- **Siguiente fase:** Fase 6 — Features `matches` y `chat` (`/matches` y `/chat/[matchId]` con candado estricto de match mutuo, mensajería optimista e icebreakers).
+- **Módulos pendientes (`src/features/`):** `matches`, `chat`, `profile` en estado `[Planificado]` hasta Fases 6–7.
