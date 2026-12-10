@@ -16,6 +16,16 @@
 
 ---
 
+## [2026-12-10] Fase 7 — Feature Profile (`/profile`), Suite E2E Completa y Auditoría Final (TDD)
+
+- **Resumen:** Se completó la última fase del plan maestro de frontend implementando el módulo `src/features/profile/` y la ruta `/profile` bajo TDD desde el POV del usuario final, junto con los flujos E2E restantes en Playwright (`swipe-and-match.spec.ts` y `mutual-chat-gate.spec.ts`). El editor de perfil protege el correo `@etown.edu` en modo solo lectura, ofrece vista previa en tiempo real de la tarjeta Discover (`ProfilePreviewCard`), valida identidad/hábitos/pesos/residencias (máx. 3) con Zod recalculando de inmediato `/discover`, incluye el switch accesible **"Pause my profile (I found a roommate)"** preservando matches existentes y cierra sesión hacia `/login`.
+- **Archivos creados/actualizados:**
+  - `src/features/profile/{index.ts,types.ts,utils/profile-validation.ts,hooks/use-profile-editor.ts,components/profile-header.tsx,components/profile-preview-card.tsx,components/profile-pause-card.tsx,components/profile-residence-weights.tsx,components/profile-habits-form.tsx,components/profile-workspace.tsx}`
+  - `src/app/(main)/profile/page.tsx`
+  - `tests/integration/profile.flow.test.tsx`, `tests/e2e/swipe-and-match.spec.ts`, `tests/e2e/mutual-chat-gate.spec.ts`
+  - `docs/FILE_CATALOG.md`, `docs/features/profile.md`, `docs/README.md`, `docs/CHANGELOG.md`
+- **Verificación:** `pnpm format`, `pnpm test` (ESLint `--max-warnings=0`, Prettier `--check .`, `tsc --noEmit`, Vitest con `axe-core` y guardias arquitectónicos), `pnpm build` y `pnpm test:e2e` (4 specs × desktop/mobile con `@axe-core/playwright`).
+
 ## [2026-12-10] Fase 6 — Features Matches y Chat Condicionado a Match Mutuo (TDD)
 
 - **Resumen:** Se implementaron los módulos `src/features/matches/` y `src/features/chat/` junto con las rutas `/matches` y `/chat/[matchId]` mediante TDD desde el POV del usuario final. Se garantiza el listado exclusivo de matches mutuos activos en `/matches`, bloqueo estricto sin compositor de mensajes para conversaciones inexistentes, pendientes o cerradas (`ChatLockedState`), _icebreakers_ generados desde afinidades reales, mensajería optimista con validación Zod y reintento ante fallos (`Retry`), vista modal rápida del perfil del roommate y flujo accesible de **Unmatch** con revocación inmediata.

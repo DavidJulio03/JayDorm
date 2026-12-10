@@ -4,7 +4,7 @@
 
 ---
 
-## 1. Inventario Real Actual (Fase 6)
+## 1. Inventario Real Actual (Fase 7 — Completo)
 
 ### Raíz de `frontend/`, Gobernanza y Configuración
 
@@ -36,10 +36,11 @@
 | `src/app/(auth)/login/page.tsx`                                      | Ruta pública `/login` con metadatos y `<LoginScreen />`                                                  | Delega en `src/features/auth/index.ts`                                                         |
 | `src/app/onboarding/page.tsx`                                        | Ruta protegida `/onboarding` con metadatos y `<OnboardingScreen />`                                      | Delega en `src/features/onboarding/index.ts`                                                   |
 | `src/app/(main)/protected-shell.tsx`                                 | Wrapper cliente que combina `AuthGate` + `useSession` + `AppShell`                                       | Usado por `src/app/(main)/layout.tsx`; conecta `src/features/auth/`, `lib/` y `shared/`        |
-| `src/app/(main)/layout.tsx`                                          | Layout Server Component del grupo protegido `(main)`                                                     | Envuelve `/discover` y futuras rutas protegidas con `ProtectedShell`                           |
+| `src/app/(main)/layout.tsx`                                          | Layout Server Component del grupo protegido `(main)`                                                     | Envuelve `/discover`, `/matches`, `/chat/[matchId]` y `/profile` con `ProtectedShell`          |
 | `src/app/(main)/discover/page.tsx`                                   | Ruta `/discover` que renderiza `<DiscoverWorkspace />` desde `src/features/discover/`                    | Envuelta por `src/app/(main)/layout.tsx`; delega en `src/features/discover/index.ts`           |
 | `src/app/(main)/matches/page.tsx`                                    | Ruta `/matches` que renderiza `<MatchesWorkspace />` desde `src/features/matches/`                       | Envuelta por `src/app/(main)/layout.tsx`; delega en `src/features/matches/index.ts`            |
 | `src/app/(main)/chat/[matchId]/page.tsx`                             | Ruta dinámica `/chat/[matchId]` (Next 16 `params` async) con `<ChatWorkspace />`                         | Envuelta por `src/app/(main)/layout.tsx`; delega en `src/features/chat/index.ts`               |
+| `src/app/(main)/profile/page.tsx`                                    | Ruta `/profile` que renderiza `<ProfileWorkspace />` desde `src/features/profile/`                       | Envuelta por `src/app/(main)/layout.tsx`; delega en `src/features/profile/index.ts`            |
 | `src/shared/layout/nav-items.ts`                                     | Definición `MAIN_NAV_ITEMS` (`Discover`, `Matches`, `Chat`, `Profile`) e `isNavItemActive`               | Compartido por `sidebar-nav.tsx` y `bottom-nav.tsx`                                            |
 | `src/shared/layout/sidebar-nav.tsx`                                  | Barra lateral fija de escritorio (`>= 768px`) con identidad verificada y logout                          | Renderizado por `src/shared/layout/app-shell.tsx`                                              |
 | `src/shared/layout/bottom-nav.tsx`                                   | Barra de navegación inferior móvil (`< 768px`) con 4 rutas principales                                   | Renderizado por `src/shared/layout/app-shell.tsx`                                              |
@@ -100,6 +101,16 @@
 | `src/features/chat/components/unmatch-confirm-modal.tsx`             | Diálogo de confirmación accesible para deshacer match mutuo y cerrar chat                                | Usa `Modal` de `src/shared/ui/`                                                                |
 | `src/features/chat/components/chat-workspace.tsx`                    | Orquestador `/chat/[matchId]` con verificación estricta de match mutuo                                   | Exportado por `src/features/chat/index.ts`                                                     |
 | `src/features/chat/index.ts`                                         | API pública del feature `chat`                                                                           | Consumido por `src/app/(main)/chat/[matchId]/page.tsx` y `match-chat.flow.test.tsx`            |
+| `src/features/profile/types.ts`                                      | Tipos `ProfileDraft` y `ProfileValidationErrors` del editor de perfil                                    | Usado en `src/features/profile/`                                                               |
+| `src/features/profile/utils/profile-validation.ts`                   | Etiquetas Etown, esquema Zod `profileDraftSchema`, límite de 3 residencias y mappers a `patch`           | Usa `src/domain/residence/`, `src/domain/student/` y `src/domain/compatibility/`               |
+| `src/features/profile/hooks/use-profile-editor.ts`                   | Hook de edición, recálculo al guardar, toggle `"Pause my profile"` y logout vía `useSession`             | Usado por `profile-workspace.tsx`; conecta `src/lib/session/` y `next/navigation`              |
+| `src/features/profile/components/profile-header.tsx`                 | Encabezado con avatar, badge `Verified @etown.edu`, estado pausado y botón `Log out`                     | Renderizado por `profile-workspace.tsx`                                                        |
+| `src/features/profile/components/profile-preview-card.tsx`           | Tarjeta de vista previa en vivo (`Discover Profile Preview`) con hábitos, dormitorios y pesos            | Renderizado por `profile-workspace.tsx`                                                        |
+| `src/features/profile/components/profile-pause-card.tsx`             | Switch accesible **"Pause my profile (I found a roommate)"** preservando matches mutuos                  | Renderizado por `profile-workspace.tsx`                                                        |
+| `src/features/profile/components/profile-residence-weights.tsx`      | Selector priorizado (máx. 3) de residencias Etown, presets y sliders de pesos                            | Renderizado por `profile-habits-form.tsx`                                                      |
+| `src/features/profile/components/profile-habits-form.tsx`            | Formulario accesible con `@etown.edu` solo lectura, bio, hábitos y validación Zod                        | Renderizado por `profile-workspace.tsx`                                                        |
+| `src/features/profile/components/profile-workspace.tsx`              | Orquestador `/profile` con skeleton, formulario, vista previa sticky y toggle de pausa                   | Exportado por `src/features/profile/index.ts`                                                  |
+| `src/features/profile/index.ts`                                      | API pública del feature `profile`                                                                        | Consumido por `src/app/(main)/profile/page.tsx` y `tests/integration/profile.flow.test.tsx`    |
 | `src/shared/motion/motion-provider.tsx`                              | Wrapper cliente `<MotionConfig reducedMotion="user">` de `motion/react`                                  | Usado por `src/app/layout.tsx`                                                                 |
 | `src/shared/utils/cn.ts`                                             | Helper `cn()` combinando `clsx` y `tailwind-merge`                                                       | Probado en `tests/unit/cn.test.ts`                                                             |
 | `src/lib/env.ts`                                                     | Esquema Zod (`parseEnv`, `env`) para `NEXT_PUBLIC_API_MODE` y `NEXT_PUBLIC_API_BASE_URL`                 | Probado en `tests/unit/env.test.ts`                                                            |
@@ -155,8 +166,11 @@
 | `tests/integration/onboarding.flow.test.tsx`      | Tests de wizard 6 pasos, validaciones, límite de 3 residencias Etown y a11y                 | Cubre `src/features/onboarding/`                       |
 | `tests/integration/discover.flow.test.tsx`        | Tests de ordenamiento `% Match`, Pass/Like, Match Mutuo, detalle `Escape`, filtros y a11y   | Cubre `src/features/discover/`                         |
 | `tests/integration/match-chat.flow.test.tsx`      | Tests de `/matches`, candado estricto (`/chat/[id]`), icebreakers, retry, modal y Unmatch   | Cubre `src/features/matches/` y `src/features/chat/`   |
+| `tests/integration/profile.flow.test.tsx`         | Tests de `@etown.edu` solo lectura, vista previa, recálculo Discover, pausa y logout        | Cubre `src/features/profile/`                          |
 | `tests/e2e/smoke.spec.ts`                         | Test E2E Playwright + `@axe-core/playwright` sobre `/`                                      | Ejecutado en `pnpm test:e2e`                           |
 | `tests/e2e/verification-and-onboarding.spec.ts`   | Test E2E Playwright + `@axe-core/playwright` de `/login` → `/onboarding` → `/discover`      | Ejecutado en `pnpm test:e2e`                           |
+| `tests/e2e/swipe-and-match.spec.ts`               | Test E2E Playwright + `@axe-core/playwright` de Discover ranking, Like → Match → Chat       | Ejecutado en `pnpm test:e2e`                           |
+| `tests/e2e/mutual-chat-gate.spec.ts`              | Test E2E Playwright + `@axe-core/playwright` de bloqueo chat, Unmatch, `/profile` y pausa   | Ejecutado en `pnpm test:e2e`                           |
 
 ### Documentación Base (`docs/`)
 
@@ -195,10 +209,6 @@
 
 ---
 
-## 2. Arquitectura de Código Planificada `[Planificado — Fase 7]`
+## 2. Estado de Implementación del Plan `[Completado — Fases 1 a 7]`
 
-Las siguientes rutas **aún no existen** y se registrarán en la Sección 1 conforme se creen bajo TDD en la Fase 7:
-
-- **Ruta adicional Next.js (`src/app/`) `[Planificado]`:** `(main)/profile/page.tsx`.
-- **Feature (`src/features/`) `[Planificado]`:** `profile/` (con `index.ts`, `components/`, `hooks/`, `types.ts`).
-- **Tests funcionales y E2E `[Planificado]`:** `tests/integration/profile.flow.test.tsx`, `tests/e2e/swipe-and-match.spec.ts`, `tests/e2e/mutual-chat-gate.spec.ts`.
+Todas las rutas App Router (`/` , `/login`, `/onboarding`, `/discover`, `/matches`, `/chat/[matchId]`, `/profile`), los cuatro módulos de dominio puro, los repositorios desacoplados (`mock` / `http`), los seis features (`auth`, `onboarding`, `discover`, `matches`, `chat`, `profile`) y la suite completa de tests (unitarios, arquitectónicos, integración RTL + `axe-core` y E2E Playwright desktop + mobile) están implementados y registrados en la Sección 1.

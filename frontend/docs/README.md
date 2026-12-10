@@ -49,6 +49,6 @@ Cada modificación en `frontend/` requiere obligatoriamente actualizar en el mis
 
 ## Estado Actual del Proyecto
 
-- **Fase actual:** Fase 6 completada — Features `matches` y `chat` (`/matches` y `/chat/[matchId]`) implementados bajo TDD estricto con listado exclusivo de matches mutuos, candado de acceso estricto para estados `NOT_FOUND` / `PENDING_MUTUAL_MATCH` / `UNMATCHED`, _icebreakers_ basados en afinidades compartidas, mensajería optimista con `Retry`, modal rápido de perfil y revocación inmediata por **Unmatch**.
-- **Siguiente fase:** Fase 7 — Feature `profile` (`/profile`) con edición de hábitos/pesos, recálculo en Discover y toggle **"Pause my profile"**, más suite E2E completa en Playwright.
-- **Módulos pendientes (`src/features/`):** `profile` en estado `[Planificado]` hasta Fase 7.
+- **Fase actual:** Fase 7 completada (Frontend integral completo — Fases 1 a 7) — Feature `profile` (`/profile`) implementado bajo TDD con correo `@etown.edu` solo lectura, vista previa fiel de tarjeta Discover, edición de hábitos/residencias/pesos con recálculo inmediato de compatibilidad, switch accesible **"Pause my profile (I found a roommate)"** y cierre de sesión, junto con la suite E2E completa de Playwright (`smoke`, `verification-and-onboarding`, `swipe-and-match`, `mutual-chat-gate`) en escritorio y móvil.
+- **Módulos completados (`src/features/`):** `auth`, `onboarding`, `discover`, `matches`, `chat` y `profile` (desacoplados mediante `src/domain/` y repositorios intercambiables `mock` / `http`).
+- **Pendientes en frontend:** Ninguno dentro del alcance actual; listo para conectar contra `backend/` cambiando `NEXT_PUBLIC_API_MODE=api`.

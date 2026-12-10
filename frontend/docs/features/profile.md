@@ -1,39 +1,43 @@
 # Feature: Perfil Propio y Preferencias (`profile`)
 
-- **Estado:** `[Planificado — Fase 7]`
-- **Ruta:** `/profile`
-- **Módulo fuente previsto:** `src/features/profile/` + `src/domain/student/` + `src/domain/compatibility/`
+- **Estado:** `[Implementado — Fase 7]`
+- **Ruta:** `/profile` (`src/app/(main)/profile/page.tsx`)
+- **Módulo fuente:** `src/features/profile/` + `src/domain/student/` + `src/domain/residence/` + `src/domain/compatibility/`
 
 ---
 
 ## 1. Objetivo desde el POV del Usuario Final
 
-Permitir al estudiante revisar cómo ven los demás su tarjeta verificada `@etown.edu`, ajustar sus hábitos de convivencia o residencia preferida (actualizando de inmediato el orden de compatibilidad en Discover), pausar temporalmente su visibilidad si ya encontró roommate y cerrar sesión.
+Permitir al estudiante revisar cómo ven los demás su tarjeta verificada `@etown.edu`, ajustar sus hábitos de convivencia, residencias preferidas y pesos de compatibilidad (recalculando de inmediato el orden de `% Match` en `/discover`), pausar temporalmente su visibilidad si ya encontró roommate sin perder sus matches ni chats actuales, y cerrar sesión.
 
 ---
 
-## 2. Componentes y Capacidades Previstas
+## 2. Arquitectura y Componentes Implementados
 
-- `ProfileHeader`: foto/avatar, nombre, año académico, carrera y badge verificada `Verified @etown.edu`.
-- `ProfileCardPreview`: vista previa fiel de cómo aparece su tarjeta en Discover para otros estudiantes.
-- `HabitsEditorForm`: permite actualizar bio, horario de sueño, limpieza, ruido, política de invitados, residencias preferidas de Elizabethtown College y prioridades (`weights`).
-- `VisibilityToggle`: interruptor accesible **"Pause my profile (I found a roommate)"** que oculta el perfil en Discover sin borrar matches ni chats existentes.
-- `LogoutButton`: cierra sesión de forma segura y redirige a `/login`.
+- `ProfileWorkspace`: orquestador cliente envuelto en `ProtectedShell` (`<AppShell>`), con skeleton de carga y layout responsivo de 12 columnas (editor + vista previa sticky + pausa).
+- `ProfileHeader`: avatar, nombre, año académico, carrera, badge `Verified @etown.edu`, badge condicional `Paused in Discover` y botón `Log out`.
+- `ProfilePreviewCard`: tarjeta viva `Discover Profile Preview` sincronizada con el borrador actual (`Draft`) mostrando cómo aparecerá el estudiante en Discover (dormitorio #1, opciones #2/#3, bio, chips de 4 hábitos y pesos normalizados).
+- `ProfileHabitsForm` + `ProfileResidenceWeights`: formulario validado con Zod (`profileDraftSchema`) con campo `Verified @etown.edu email` en modo `readOnly`, edición de bio/identidad/hábitos, selector de hasta 3 residencias reales de Elizabethtown College (`toggleProfileResidence`), presets y sliders de pesos con `%` normalizado en tiempo real.
+- `ProfilePauseCard`: switch accesible (`role="switch"`, `aria-checked`) **"Pause my profile (I found a roommate)"** con banner informativo y anuncio `role="status"`.
+- `useProfileEditor`: sincroniza borrador contra `useSession()` sin `setState` síncrono en `useEffect`, persiste cambios con `updateStudent()`, alterna `isPaused` preservando matches existentes y redirige a `/login` tras `logout()`.
 
 ---
 
 ## 3. Reglas de Negocio y UX
 
-- Al guardar cambios en hábitos o prioridades, se notifica éxito de forma accesible (`role="status"`), se persiste el perfil actualizado y el próximo ingreso a `/discover` refleja el nuevo ranking de compatibilidad.
-- No permite editar el correo institucional `@etown.edu` directamente desde aquí (garantiza integridad de verificación).
-- Validación consistente con Zod antes de guardar (bio, mínimo 1 preferencia de residencia).
+- El correo institucional `@etown.edu` se muestra en modo `readOnly` (nunca editable desde `/profile`) para preservar la integridad de verificación universitaria.
+- Guardar cambios valida con Zod (`fullName >= 2`, `major >= 2`, `bio >= 10`, `1–3` residencias Etown, suma de pesos > 0), anuncia confirmación vía `role="status"` y actualiza los candidatos ordenados de `/discover`.
+- Activar **"Pause my profile"** oculta al estudiante del ranking de Discover de otros pares mientras mantiene accesibles todos los matches mutuos y chats en `/matches` y `/chat/[matchId]`.
 
 ---
 
-## 4. Casos de Test TDD Obligatorios (Escribir ANTES en Fase 7)
+## 4. Cobertura de Tests TDD y E2E Verificada
 
-1. Muestra el correo `@etown.edu` como verificado (solo lectura) y renderiza la vista previa de tarjeta con los hábitos actuales.
-2. Editar horario de sueño, limpieza o residencia preferida y guardar muestra confirmación accesible y refleja el nuevo orden/porcentaje al regresar a `/discover`.
-3. Activar y desactivar **"Pause my profile"** actualiza el estado de visibilidad manteniendo accesibles los matches existentes.
-4. Hacer clic en **Log out** limpia la sesión activa y redirige a `/login`.
-5. Pasa auditoría `axe-core` (`expectNoA11yViolations`) sin violaciones de accesibilidad.
+1. `tests/integration/profile.flow.test.tsx`:
+   - Verificación solo lectura de `@etown.edu` y correspondencia fiel de `Discover Profile Preview`.
+   - Límite máximo de 3 residencias Etown, edición completa de hábitos/pesos y recálculo inmediato en `discover.getCandidates()` (`Liam Okafor` al 100%).
+   - Bloqueo de guardado con errores Zod accesibles (`role="alert"`, `aria-invalid="true"`).
+   - Toggle `"Pause my profile"` actualizando `isPaused` y preservando `match-seed-chloe`.
+   - Cierre de sesión limpiando estado autenticado y redirigiendo a `/login`.
+   - Auditoría `expectNoA11yViolations` (`axe-core`) sin violaciones en todos los estados.
+2. `tests/e2e/mutual-chat-gate.spec.ts`: flujo real end-to-end de `/profile`, recálculo reflejado en `/discover`, pausa y logout en desktop y mobile con `@axe-core/playwright`.
