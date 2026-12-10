@@ -49,6 +49,6 @@ Cada modificación en `frontend/` requiere obligatoriamente actualizar en el mis
 
 ## Estado Actual del Proyecto
 
-- **Fase actual:** Fase 5 completada — Feature `discover` (`/discover`) implementado bajo TDD estricto con _swipe deck_ en Framer Motion, ranking descendente por `% Match`, desglose de 4 dimensiones, filtros Etown, atajos de teclado accesibles, modal de detalle y celebración de Match Mutuo.
-- **Siguiente fase:** Fase 6 — Features `matches` y `chat` (`/matches` y `/chat/[matchId]` con candado estricto de match mutuo, mensajería optimista e icebreakers).
-- **Módulos pendientes (`src/features/`):** `matches`, `chat`, `profile` en estado `[Planificado]` hasta Fases 6–7.
+- **Fase actual:** Fase 6 completada — Features `matches` y `chat` (`/matches` y `/chat/[matchId]`) implementados bajo TDD estricto con listado exclusivo de matches mutuos, candado de acceso estricto para estados `NOT_FOUND` / `PENDING_MUTUAL_MATCH` / `UNMATCHED`, _icebreakers_ basados en afinidades compartidas, mensajería optimista con `Retry`, modal rápido de perfil y revocación inmediata por **Unmatch**.
+- **Siguiente fase:** Fase 7 — Feature `profile` (`/profile`) con edición de hábitos/pesos, recálculo en Discover y toggle **"Pause my profile"**, más suite E2E completa en Playwright.
+- **Módulos pendientes (`src/features/`):** `profile` en estado `[Planificado]` hasta Fase 7.

@@ -16,6 +16,17 @@
 
 ---
 
+## [2026-12-10] Fase 6 — Features Matches y Chat Condicionado a Match Mutuo (TDD)
+
+- **Resumen:** Se implementaron los módulos `src/features/matches/` y `src/features/chat/` junto con las rutas `/matches` y `/chat/[matchId]` mediante TDD desde el POV del usuario final. Se garantiza el listado exclusivo de matches mutuos activos en `/matches`, bloqueo estricto sin compositor de mensajes para conversaciones inexistentes, pendientes o cerradas (`ChatLockedState`), _icebreakers_ generados desde afinidades reales, mensajería optimista con validación Zod y reintento ante fallos (`Retry`), vista modal rápida del perfil del roommate y flujo accesible de **Unmatch** con revocación inmediata.
+- **Archivos creados/actualizados:**
+  - `src/features/matches/{index.ts,types.ts,hooks/use-matches-list.ts,components/match-list-card.tsx,components/matches-workspace.tsx}`
+  - `src/features/chat/{index.ts,types.ts,utils/chat-formatters.ts,hooks/use-match-chat.ts,components/chat-locked-state.tsx,components/chat-header.tsx,components/icebreaker-bar.tsx,components/chat-message-list.tsx,components/chat-composer.tsx,components/peer-profile-modal.tsx,components/unmatch-confirm-modal.tsx,components/chat-workspace.tsx}`
+  - `src/app/(main)/matches/page.tsx`, `src/app/(main)/chat/[matchId]/page.tsx`
+  - `tests/integration/match-chat.flow.test.tsx`
+  - `docs/FILE_CATALOG.md`, `docs/features/matches-chat.md`, `docs/README.md`, `docs/CHANGELOG.md`
+- **Verificación:** `pnpm format`, `pnpm test` (ESLint `--max-warnings=0`, Prettier `--check .`, `tsc --noEmit`, Vitest con `axe-core` y guardias arquitectónicos), `pnpm build` y `pnpm test:e2e`.
+
 ## [2026-12-10] Fase 1 — Gobernanza, Skills y Base Documental
 
 - **Resumen:** Se estableció la arquitectura y documentación base del frontend de JayDorm exclusivo para Elizabethtown College (`@etown.edu`), instalando localmente las skills verificadas mediante `npx skills`, creando la constitución operativa `AGENTS.md` con las reglas estrictas (Docs-First, Zero-Drift en `docs/`, TDD desde el POV del usuario final, límite máximo de 400 líneas y lint integrado en tests) y documentando todos los flujos, contratos, diseño y especificaciones de módulos.
