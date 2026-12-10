@@ -36,4 +36,4 @@ Permitir al estudiante revisar cómo ven los demás su tarjeta verificada `@etow
 2. Editar horario de sueño, limpieza o residencia preferida y guardar muestra confirmación accesible y refleja el nuevo orden/porcentaje al regresar a `/discover`.
 3. Activar y desactivar **"Pause my profile"** actualiza el estado de visibilidad manteniendo accesibles los matches existentes.
 4. Hacer clic en **Log out** limpia la sesión activa y redirige a `/login`.
-5. Pasa auditoría `vitest-axe` sin violaciones de accesibilidad.
+5. Pasa auditoría `axe-core` (`expectNoA11yViolations`) sin violaciones de accesibilidad.

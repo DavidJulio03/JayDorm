@@ -14,8 +14,8 @@ Recoger en menos de 2 minutos los datos académicos, hábitos reales de conviven
 
 ## 2. Pasos del Wizard (6 Pasos)
 
-1. **About You:** Nombre completo, año académico (`Freshman`–`Grad`), carrera (*major*), bio corta y selección/URL de avatar.
-2. **Sleep Schedule:** Madrugador (`early-bird`), intermedio (`balanced`), nocturno (`night-owl`) + toggle *"Sensitive to lights/alarms after quiet hours"*.
+1. **About You:** Nombre completo, año académico (`Freshman`–`Grad`), carrera (_major_), bio corta y selección/URL de avatar.
+2. **Sleep Schedule:** Madrugador (`early-bird`), intermedio (`balanced`), nocturno (`night-owl`) + toggle _"Sensitive to lights/alarms after quiet hours"_.
 3. **Cleanliness:** Escala visual `1` a `5` con descripciones concretas de convivencia.
 4. **Noise & Guests:** Nivel de ruido preferido (`quiet`, `moderate`, `social`) y política de visitas (`rarely`, `weekends`, `anytime`).
 5. **Preferred Etown Residence:** Hasta 3 residencias ordenadas del catálogo oficial (`Brinser`, `Founders`, `Myer`, `Ober`, `Royer`, `Schlosser`, `Vera Hackman`, `The Quads`, `Campus Houses`, o `No preference`).
@@ -39,4 +39,4 @@ Recoger en menos de 2 minutos los datos académicos, hábitos reales de conviven
 2. Permite navegar hacia adelante y atrás conservando las selecciones previas de sueño, limpieza y ruido.
 3. Muestra las residencias reales de Elizabethtown College y respeta el límite máximo de 3 selecciones priorizadas (o `No preference`).
 4. Al completar el Paso 6, guarda `onboardingCompleted: true` y redirige al usuario a `/discover`.
-5. Mantiene accesibilidad completa (`vitest-axe`) en controles de radio/escala, etiquetas y foco al cambiar de paso.
+5. Mantiene accesibilidad completa (`axe-core` vía `expectNoA11yViolations`) en controles de radio/escala, etiquetas y foco al cambiar de paso.

@@ -1,6 +1,6 @@
 # AGENTS.md — Constitución Operativa del Frontend de JayDorm
 
-> **JayDorm** es una plataforma de emparejamiento de roommates estilo *swipe* exclusiva para estudiantes verificados de **Elizabethtown College (`@etown.edu`)**. Los perfiles se ordenan por compatibilidad real de convivencia (horarios de sueño, limpieza, ruido y residencia preferida) y el chat solo se habilita tras un **match mutuo**.
+> **JayDorm** es una plataforma de emparejamiento de roommates estilo _swipe_ exclusiva para estudiantes verificados de **Elizabethtown College (`@etown.edu`)**. Los perfiles se ordenan por compatibilidad real de convivencia (horarios de sueño, limpieza, ruido y residencia preferida) y el chat solo se habilita tras un **match mutuo**.
 
 Este documento contiene las **reglas obligatorias** para todo agente de IA y desarrollador que trabaje dentro de `frontend/`. Cualquier cambio que viole estas reglas se considera **incompleto**.
 
@@ -16,7 +16,7 @@ Este documento contiene las **reglas obligatorias** para todo agente de IA y des
   - **Estilos:** Tailwind CSS v4 (configuración CSS-first con `@theme`)
   - **Animaciones:** Framer Motion (`motion/react` con `<MotionConfig reducedMotion="user">`)
   - **Validación de esquemas:** Zod
-  - **Testing & Calidad:** Vitest + React Testing Library + `@testing-library/user-event` + `vitest-axe` + Playwright + ESLint (Flat Config) + Prettier (`prettier-plugin-tailwindcss`)
+  - **Testing & Calidad:** Vitest + React Testing Library + `@testing-library/user-event` + `axe-core` + Playwright (`@axe-core/playwright`) + ESLint (Flat Config) + Prettier (`prettier-plugin-tailwindcss`)
 - **Idiomas:**
   - `AGENTS.md`, `docs/` y comunicación técnica del proyecto: **español**.
   - Interfaz de usuario (UI visible al estudiante de Elizabethtown College): **inglés**.
@@ -61,14 +61,14 @@ Este documento contiene las **reglas obligatorias** para todo agente de IA y des
 3. **Cobertura mínima obligatoria por flujo:**
    - Camino feliz completo del usuario.
    - Casos borde, errores y bloqueos de seguridad/negocio (ej. correo distinto de `@etown.edu`, acceso directo a `/chat/[matchId]` sin match mutuo, cola vacía en Discover, errores de red con reintento).
-   - Accesibilidad automática (`vitest-axe`) y navegación por teclado.
+   - Accesibilidad automática (`axe-core` vía `tests/setup/a11y.ts` y `@axe-core/playwright` en E2E) y navegación por teclado.
    - Cumplimiento de buenas prácticas y reglas arquitectónicas (`tests/architecture/`).
 
 ---
 
 ## 4. Regla #4 — Límite Máximo de 400 Líneas por Archivo
 
-- **Ningún archivo** en `frontend/` (`.ts`, `.tsx`, `.css`, `.mjs`, `.md`, tests) puede superar las **400 líneas físicas**. *(Excepción única: archivos de skills externas de terceros dentro de `.agents/skills/` gestionados por `skills-lock.json` y archivos autogenerados como lockfiles).*
+- **Ningún archivo** en `frontend/` (`.ts`, `.tsx`, `.css`, `.mjs`, `.md`, tests) puede superar las **400 líneas físicas**. _(Excepción única: archivos de skills externas de terceros dentro de `.agents/skills/` gestionados por `skills-lock.json` y archivos autogenerados como lockfiles)._
 - **Umbral preventivo (300 líneas):** Si un archivo alcanza 300–350 líneas, **detente y modulariza** antes de seguir agregando código:
   - Extrae subcomponentes cohesivos (`components/`).
   - Extrae lógica de estado/efectos a custom hooks (`hooks/use*.ts`).
@@ -81,13 +81,13 @@ Este documento contiene las **reglas obligatorias** para todo agente de IA y des
 ## 5. Regla #5 — Código Simple, Legible, Formateado y Lint Integrado en los Tests
 
 1. **Simplicidad y legibilidad:**
-   - Una función = una responsabilidad clara; usa *early returns* para evitar anidamiento profundo.
+   - Una función = una responsabilidad clara; usa _early returns_ para evitar anidamiento profundo.
    - Límites forzados por ESLint: `complexity <= 12`, `max-depth <= 3`, `max-params <= 4` (usa un objeto de parámetros si necesitas más), cero `any`, cero `@ts-ignore` sin justificación.
    - Nombres descriptivos en inglés para símbolos de código; prohíbe abreviaturas crípticas (`usr`, `msgTxt`, `resData`).
    - Prohibido duplicar lógica: si dos módulos comparten lógica pura de dominio, va a `src/domain/`; si comparten UI genérica, va a `src/shared/ui/`.
 2. **Formato uniforme:** Prettier + `prettier-plugin-tailwindcss` obligatorio en todos los archivos.
 3. **Lint integrado dentro de los tests (`pnpm test`):**
-   - El comando principal `pnpm test` ejecuta el *Quality Gate* completo en secuencia:
+   - El comando principal `pnpm test` ejecuta el _Quality Gate_ completo en secuencia:
      1. `eslint . --max-warnings=0` (incluye `max-lines`, `jsx-a11y`, hooks, Next.js y TypeScript estricto)
      2. `prettier --check .`
      3. `tsc --noEmit`
@@ -114,8 +114,8 @@ Dirección estricta de dependencias (validada por `tests/architecture/module-bou
 1. **Exclusividad `@etown.edu`:** Solo correos válidos `@etown.edu` (normalizados en minúsculas y sin espacios) pueden iniciar sesión/verificación. Cualquier otro dominio se rechaza con retroalimentación clara.
 2. **Compatibilidad transparente y ordenada:** El feed de Discover siempre ordena candidatos de mayor a menor afinidad (`0–100%`) según las 4 dimensiones clave (**horario de sueño, limpieza, ruido y residencia preferida de Elizabethtown College**) ponderadas por las prioridades del usuario, mostrando el desglose explicable.
 3. **Candado de chat mutuo:** Ningún usuario puede leer ni enviar mensajes con otro estudiante si no existe un **match mutuo activo** (`status === 'matched'`). Navegar manualmente a `/chat/[matchId]` sin match mutuo debe bloquear la vista de conversación y ofrecer retorno seguro a `/matches`.
-4. **Next.js y React:** Server Components por defecto; usa `'use client'` solo en componentes hoja interactivos (gestos, formularios, estado local). Evita *waterfalls* de fetch y renderizado innecesario.
-5. **Tailwind CSS v4:** Usa tokens semánticos definidos en `@theme` (`src/app/globals.css`), enfoque *mobile-first*, utilidad `cn()` para clases condicionales y evita estilos inline arbitrarios (salvo valores dinámicos de animación).
+4. **Next.js y React:** Server Components por defecto; usa `'use client'` solo en componentes hoja interactivos (gestos, formularios, estado local). Evita _waterfalls_ de fetch y renderizado innecesario.
+5. **Tailwind CSS v4:** Usa tokens semánticos definidos en `@theme` (`src/app/globals.css`), enfoque _mobile-first_, utilidad `cn()` para clases condicionales y evita estilos inline arbitrarios (salvo valores dinámicos de animación).
 6. **Framer Motion (`motion/react`):** Importa desde `motion/react`, mantén `<MotionConfig reducedMotion="user">` en la raíz, centraliza presets en `src/shared/motion/` y anima únicamente `transform` y `opacity`.
 
 ---
@@ -124,20 +124,20 @@ Dirección estricta de dependencias (validada por `tests/architecture/module-bou
 
 Antes de ejecutar tareas en su área respectiva, lee el `SKILL.md` correspondiente dentro de `frontend/.agents/skills/`:
 
-| Skill | Cuándo usarla |
-| :--- | :--- |
-| `tdd` | **Siempre** antes de crear o modificar cualquier módulo, componente o test |
-| `vitest` | Configuración y escritura de tests unitarios/integración con Vitest |
-| `playwright-best-practices` | Escritura y depuración de flujos E2E en `@playwright/test` (móvil y escritorio) |
-| `next-best-practices` | Rutas App Router, RSC boundaries, metadata, fonts, error handling |
-| `vercel-react-best-practices` | Prevención de waterfalls, rendimiento de renderizado y bundles |
-| `vercel-composition-patterns` | Diseño de componentes compuestos y reutilizables sin explosión de props booleans |
-| `tailwind-design-system` | Tokens `@theme` Tailwind v4, variantes semánticas y diseño responsivo |
-| `framer-motion-animator` | Transiciones, springs, `AnimatePresence` y gestos (adaptando imports a `motion/react`) |
-| `frontend-design` | Dirección estética limpia e identidad visual Elizabethtown College |
-| `web-design-guidelines` | Auditoría de accesibilidad, contraste, foco y usabilidad UI |
-| `webapp-testing` | Opcional para inspección interactiva rápida con scripts Playwright Python locales |
-| `find-skills` | Descubrir nuevas skills en `skills.sh` si surge una necesidad nueva |
+| Skill                         | Cuándo usarla                                                                          |
+| :---------------------------- | :------------------------------------------------------------------------------------- |
+| `tdd`                         | **Siempre** antes de crear o modificar cualquier módulo, componente o test             |
+| `vitest`                      | Configuración y escritura de tests unitarios/integración con Vitest                    |
+| `playwright-best-practices`   | Escritura y depuración de flujos E2E en `@playwright/test` (móvil y escritorio)        |
+| `next-best-practices`         | Rutas App Router, RSC boundaries, metadata, fonts, error handling                      |
+| `vercel-react-best-practices` | Prevención de waterfalls, rendimiento de renderizado y bundles                         |
+| `vercel-composition-patterns` | Diseño de componentes compuestos y reutilizables sin explosión de props booleans       |
+| `tailwind-design-system`      | Tokens `@theme` Tailwind v4, variantes semánticas y diseño responsivo                  |
+| `framer-motion-animator`      | Transiciones, springs, `AnimatePresence` y gestos (adaptando imports a `motion/react`) |
+| `frontend-design`             | Dirección estética limpia e identidad visual Elizabethtown College                     |
+| `web-design-guidelines`       | Auditoría de accesibilidad, contraste, foco y usabilidad UI                            |
+| `webapp-testing`              | Opcional para inspección interactiva rápida con scripts Playwright Python locales      |
+| `find-skills`                 | Descubrir nuevas skills en `skills.sh` si surge una necesidad nueva                    |
 
 ---
 
@@ -151,3 +151,21 @@ Antes de reportar cualquier tarea como completada, verifica que:
 - [ ] Se respetan las fronteras de dependencias entre `app`, `features`, `domain`, `shared` y `lib`.
 - [ ] `pnpm test` pasa con **0 errores y 0 warnings** (ESLint + Prettier + `tsc` + Vitest, incluyendo `tests/architecture/`), y `pnpm test:e2e` pasa cuando haya cambios de UI/rutas.
 - [ ] Actualizaste `docs/FILE_CATALOG.md`, el doc de feature/flujo correspondiente y `docs/CHANGELOG.md`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

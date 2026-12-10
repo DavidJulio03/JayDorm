@@ -4,12 +4,22 @@ Frontend modular de **JayDorm**, la plataforma de emparejamiento de roommates ex
 
 ## Stack Principal
 
-- **Framework:** Next.js (App Router) + React 19
-- **Lenguaje:** TypeScript (`strict`)
+- **Framework:** Next.js 16 (App Router) + React 19
+- **Lenguaje:** TypeScript (`strict`, `noUncheckedIndexedAccess`)
 - **Estilos:** Tailwind CSS v4 (tokens CSS-first `@theme` con paleta Etown Blue Jays)
-- **Animaciones:** Framer Motion (`motion/react`)
-- **Validación y Calidad:** Zod, Vitest, React Testing Library, `vitest-axe`, Playwright, ESLint Flat Config y Prettier
+- **Animaciones:** Framer Motion (`motion/react` con `reducedMotion="user"`)
+- **Validación y Calidad:** Zod, Vitest, React Testing Library, `axe-core`, Playwright (`@axe-core/playwright`), ESLint Flat Config y Prettier
 - **Gestor de paquetes:** `pnpm`
+
+## Comandos Rápidos
+
+```bash
+pnpm install        # Instala dependencias
+pnpm dev            # Inicia servidor de desarrollo en http://localhost:3000
+pnpm test           # Quality Gate completo: lint + format:check + typecheck + vitest
+pnpm test:e2e       # Ejecuta suite E2E con Playwright (desktop y mobile)
+pnpm build          # Compila build de producción Next.js
+```
 
 ## Lectura Obligatoria Antes de Contribuir
 
@@ -22,9 +32,8 @@ Frontend modular de **JayDorm**, la plataforma de emparejamiento de roommates ex
 ```text
 frontend/
 ├── AGENTS.md              # Constitución y reglas obligatorias para agentes IA
-├── skills-lock.json       # Registro reproducible de skills locales
-├── .agents/skills/        # Skills instaladas vía npx skills
-└── docs/                  # Fuente Única de Verdad (arquitectura, flujos, diseño, API y features)
+├── docs/                  # Fuente Única de Verdad (arquitectura, flujos, diseño, API y features)
+├── src/                   # Código fuente modular (app, domain, features, shared, lib)
+├── tests/                 # Suite TDD (architecture, unit, integration, e2e, setup)
+└── .agents/skills/        # Skills instaladas vía npx skills (skills-lock.json)
 ```
-
-*(En Fase 2+ se inicializarán `src/`, `tests/` y la configuración de Next.js/Vitest/Playwright dentro de esta carpeta).*

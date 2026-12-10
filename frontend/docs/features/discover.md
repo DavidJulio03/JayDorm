@@ -8,7 +8,7 @@
 
 ## 1. Objetivo desde el POV del Usuario Final
 
-Explorar perfiles verificados de estudiantes `@etown.edu` **ordenados automáticamente del más compatible al menos compatible**, entendiendo en segundos en qué hábitos coinciden y pudiendo dar *Pass* o *Like* mediante gesto táctil, botones o teclado.
+Explorar perfiles verificados de estudiantes `@etown.edu` **ordenados automáticamente del más compatible al menos compatible**, entendiendo en segundos en qué hábitos coinciden y pudiendo dar _Pass_ o _Like_ mediante gesto táctil, botones o teclado.
 
 ---
 
@@ -16,9 +16,9 @@ Explorar perfiles verificados de estudiantes `@etown.edu` **ordenados automátic
 
 - `DiscoverWorkspace`: coordina cola de candidatos, filtros y panel lateral de compatibilidad en escritorio.
 - `SwipeDeck`: apila las tarjetas actuales con Framer Motion (`drag="x"`, rotación proporcional, sellos visuales `MATCH` / `PASS`, salida animada tras superar `SWIPE_THRESHOLDS`).
-- `CandidateCard`: muestra foto, nombre, badge verificado `@etown.edu`, año/carrera, `%` de compatibilidad destacado, residencia preferida y resumen de 4 chips (*Sleep, Cleanliness, Noise, Dorm*).
-- `CompatibilityBreakdownPanel`: detalla el puntaje por dimensión (`aligned`, `neutral`, `friction`) y *highlights* compartidos.
-- `CandidateDetailModal`: ficha completa con bio completa y hábitos detallados al pulsar *View full profile* o tecla `↑`.
+- `CandidateCard`: muestra foto, nombre, badge verificado `@etown.edu`, año/carrera, `%` de compatibilidad destacado, residencia preferida y resumen de 4 chips (_Sleep, Cleanliness, Noise, Dorm_).
+- `CompatibilityBreakdownPanel`: detalla el puntaje por dimensión (`aligned`, `neutral`, `friction`) y _highlights_ compartidos.
+- `CandidateDetailModal`: ficha completa con bio completa y hábitos detallados al pulsar _View full profile_ o tecla `↑`.
 - `DiscoverFiltersBar`: filtros por residencia preferida, año académico y compatibilidad mínima (`All`, `70%+`, `85%+`).
 - `MatchCelebrationModal` (disparado cuando `submitSwipe` devuelve `isMutualMatch: true`).
 
@@ -29,7 +29,7 @@ Explorar perfiles verificados de estudiantes `@etown.edu` **ordenados automátic
 - **Ordenamiento invariante:** Los candidatos siempre se muestran ordenados de mayor a menor `compatibility.totalScore` (recalculado cuando cambian filtros o preferencias propias).
 - **Accesibilidad motora:** Toda acción de swipe cuenta con botones explícitos (`Pass`, `Details`, `Match`) y atajos de teclado en escritorio (`ArrowLeft`, `ArrowRight`, `ArrowUp`), desactivados cuando un modal está abierto o el foco está en un input.
 - **Estados completos:**
-  - `loading`: skeletons con dimensiones estables (sin *layout shift*).
+  - `loading`: skeletons con dimensiones estables (sin _layout shift_).
   - `ready`: tarjeta activa + siguiente tarjeta pre-renderizada debajo.
   - `empty` (cola agotada o filtros muy estrictos): `EmptyState` con CTA para ajustar filtros o revisar `/matches`.
   - `error`: mensaje claro con botón de reintento.
@@ -44,4 +44,4 @@ Explorar perfiles verificados de estudiantes `@etown.edu` **ordenados automátic
 4. Hacer `Like` sobre un candidato que ya dio `Like` al usuario abre el modal de celebración de **Match Mutuo** con el enlace directo al chat.
 5. Abrir y cerrar el modal de detalle (`View details` / `ArrowUp` / `Escape`) muestra la biografía completa y restaura el foco.
 6. Aplicar filtros recalcula/filtra la cola y muestra `EmptyState` amigable con opción de limpiar filtros cuando no hay coincidencias.
-7. Pasa auditoría `vitest-axe` sin violaciones.
+7. Pasa auditoría `axe-core` (`expectNoA11yViolations`) sin violaciones.

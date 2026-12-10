@@ -1,6 +1,6 @@
 # Arquitectura del Frontend — JayDorm
 
-Este documento define la arquitectura modular basada en *features* de **JayDorm**, sus fronteras estrictas de dependencia y las decisiones técnicas (ADRs) que rigen todo el desarrollo en `frontend/`.
+Este documento define la arquitectura modular basada en _features_ de **JayDorm**, sus fronteras estrictas de dependencia y las decisiones técnicas (ADRs) que rigen todo el desarrollo en `frontend/`.
 
 ---
 
@@ -32,13 +32,13 @@ flowchart TD
 
 ### Reglas Estrictas de Importación
 
-| Capa origen | Puede importar desde | Prohibido importar desde |
-| :--- | :--- | :--- |
-| `src/domain/**` | Otros submódulos de `src/domain/`, `zod` | `react`, `next`, `src/shared`, `src/lib`, `src/features`, `src/app` |
-| `src/shared/**` | `react`, `next` (solo `layout/`), `motion/react`, `src/domain` (solo tipos) | `src/features`, `src/lib`, `src/app` |
-| `src/lib/**` | `src/domain/`, `src/shared/utils/`, `zod` | `src/features`, `src/app` |
-| `src/features/<A>/**` | `src/domain/`, `src/shared/`, `src/lib/`, internos de `<A>`, `index.ts` de otro feature | Internos profundos de `src/features/<B>/*`, `src/app` |
-| `src/app/**` | `src/features/*/index.ts`, `src/shared/`, `src/lib/` | Internos privados de features sin pasar por `index.ts` |
+| Capa origen           | Puede importar desde                                                                    | Prohibido importar desde                                            |
+| :-------------------- | :-------------------------------------------------------------------------------------- | :------------------------------------------------------------------ |
+| `src/domain/**`       | Otros submódulos de `src/domain/`, `zod`                                                | `react`, `next`, `src/shared`, `src/lib`, `src/features`, `src/app` |
+| `src/shared/**`       | `react`, `next` (solo `layout/`), `motion/react`, `src/domain` (solo tipos)             | `src/features`, `src/lib`, `src/app`                                |
+| `src/lib/**`          | `src/domain/`, `src/shared/utils/`, `zod`                                               | `src/features`, `src/app`                                           |
+| `src/features/<A>/**` | `src/domain/`, `src/shared/`, `src/lib/`, internos de `<A>`, `index.ts` de otro feature | Internos profundos de `src/features/<B>/*`, `src/app`               |
+| `src/app/**`          | `src/features/*/index.ts`, `src/shared/`, `src/lib/`                                    | Internos privados de features sin pasar por `index.ts`              |
 
 > Estas fronteras se verifican automáticamente en `tests/architecture/module-boundaries.test.ts` (Fase 2+).
 
@@ -62,6 +62,7 @@ src/features/<feature>/
 ## 4. Estrategia de Protección de Rutas y Estado de Sesión
 
 El acceso a las rutas sigue tres niveles de validación:
+
 1. **Público:** `/` (landing informativa) y `/login` (acceso exclusivo `@etown.edu`). Si ya existe sesión verificada y perfil completo, redirige a `/discover`.
 2. **Autenticado sin onboarding completo:** `/onboarding`. Si el usuario intenta ir a `/discover`, `/matches`, `/chat/[matchId]` o `/profile` sin haber completado hábitos y residencia, es redirigido a `/onboarding`.
 3. **Área protegida `(main)`:** `/discover`, `/matches`, `/chat/[matchId]`, `/profile`. Además, `/chat/[matchId]` valida obligatoriamente que exista un **match mutuo activo** antes de cargar o renderizar mensajes.
@@ -70,10 +71,10 @@ El acceso a las rutas sigue tres niveles de validación:
 
 ## 5. Registro de Decisiones Arquitectónicas (ADRs)
 
-| ID | Decisión | Motivo |
-| :--- | :--- | :--- |
-| **ADR-001** | **Gestor de paquetes `pnpm`** | Disponible nativamente en el entorno, resolución estricta y menor uso de disco. |
-| **ADR-002** | **UI en inglés; `AGENTS.md` y `docs/` en español** | El producto se dirige a estudiantes de Elizabethtown College (`@etown.edu`); el equipo de ingeniería trabaja en español. |
-| **ADR-003** | **Tema claro editorial por defecto (extensible a dark)** | Alta legibilidad sobre tarjetas de perfil y contraste óptimo con Etown Blue (`#004B98`), dejando tokens preparados en `@theme` para futura extensión dark. |
-| **ADR-004** | **Límite estricto de 400 líneas + Lint dentro de `pnpm test`** | Fuerza modularización temprana y evita que errores de estilo, accesibilidad o arquitectura entren al repositorio. |
-| **ADR-005** | **Capa de repositorios `Mock` / `HTTP` desacoplada** | Permite construir y validar el 100% de flujos TDD y Playwright en `frontend/` de forma independiente a `backend/`. |
+| ID          | Decisión                                                       | Motivo                                                                                                                                                     |
+| :---------- | :------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ADR-001** | **Gestor de paquetes `pnpm`**                                  | Disponible nativamente en el entorno, resolución estricta y menor uso de disco.                                                                            |
+| **ADR-002** | **UI en inglés; `AGENTS.md` y `docs/` en español**             | El producto se dirige a estudiantes de Elizabethtown College (`@etown.edu`); el equipo de ingeniería trabaja en español.                                   |
+| **ADR-003** | **Tema claro editorial por defecto (extensible a dark)**       | Alta legibilidad sobre tarjetas de perfil y contraste óptimo con Etown Blue (`#004B98`), dejando tokens preparados en `@theme` para futura extensión dark. |
+| **ADR-004** | **Límite estricto de 400 líneas + Lint dentro de `pnpm test`** | Fuerza modularización temprana y evita que errores de estilo, accesibilidad o arquitectura entren al repositorio.                                          |
+| **ADR-005** | **Capa de repositorios `Mock` / `HTTP` desacoplada**           | Permite construir y validar el 100% de flujos TDD y Playwright en `frontend/` de forma independiente a `backend/`.                                         |

@@ -37,8 +37,8 @@ Garantizar que **solo estudiantes verificados de Elizabethtown College (`@etown.
 ## 4. Casos de Test TDD Obligatorios (Escribir ANTES en Fase 4)
 
 1. Rechaza correos personales (`student@gmail.com`) mostrando mensaje claro de exclusividad `@etown.edu` y sin avanzar al paso OTP.
-2. Normaliza espacios y mayúsculas (`  Alex.Jay@ETOWN.EDU `) aceptándolo como válido y enviando OTP.
+2. Normaliza espacios y mayúsculas (` Alex.Jay@ETOWN.EDU`) aceptándolo como válido y enviando OTP.
 3. Muestra error accesible ante código OTP incorrecto o incompleto sin borrar el correo capturado.
 4. Permite volver atrás para corregir el correo desde el paso de OTP.
 5. Completa verificación exitosa y dirige a `/onboarding` cuando el perfil está incompleto, o a `/discover` cuando ya completó onboarding.
-6. Pasa auditoría automática `vitest-axe` sin violaciones de accesibilidad en ambos pasos.
+6. Pasa auditoría automática `axe-core` (`expectNoA11yViolations`) sin violaciones de accesibilidad en ambos pasos.

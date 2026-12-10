@@ -44,10 +44,10 @@ flowchart LR
 
 Wizard guiado de 6 pasos con transiciones direccionales en Framer Motion y guardado progresivo:
 
-1. **Identidad académica:** Nombre completo, foto/avatar, año académico (`Freshman`, `Sophomore`, `Junior`, `Senior`, `Grad`), carrera (*major*) y biografía breve.
+1. **Identidad académica:** Nombre completo, foto/avatar, año académico (`Freshman`, `Sophomore`, `Junior`, `Senior`, `Grad`), carrera (_major_) y biografía breve.
 2. **Horario de sueño (`sleepSchedule`):**
    - `early-bird` (duerme antes de las 11:00 PM / despierta temprano), `balanced`, `night-owl` (activo después de la medianoche) + sensibilidad a luz/alarmas.
-3. **Limpieza y orden (`cleanliness`):** Escala 1–5 con descriptores claros (*1 = Relaxed*, *3 = Tidy common areas*, *5 = Spotless daily*).
+3. **Limpieza y orden (`cleanliness`):** Escala 1–5 con descriptores claros (_1 = Relaxed_, _3 = Tidy common areas_, _5 = Spotless daily_).
 4. **Nivel de ruido y visitas (`noiseLevel` & `guestsPolicy`):**
    - Ruido (`quiet`, `moderate`, `social`) y política de invitados (`rarely`, `weekends`, `anytime`).
 5. **Residencia preferida (`preferredResidences`):**
@@ -67,10 +67,10 @@ El ordenamiento en Discover es determinista, puro y transparente para que el est
   - **Ruido e invitados:** `20%`
   - **Residencia preferida:** `20%`
 - **Cálculo por dimensión (`0` a `100` puntos):**
-  - *Sueño:* `100` si coincide exacto (`early-bird` ↔ `early-bird`), `60` si uno es `balanced`, `15` si son opuestos (`early-bird` ↔ `night-owl`). Ajuste ligero por sensibilidad a luz/alarma.
-  - *Limpieza:* `100 - |cleanlinessA - cleanlinessB| * 22` (acotado entre `10` y `100`).
-  - *Ruido e invitados:* Combina coincidencia en `noiseLevel` (`65%`) y `guestsPolicy` (`35%`).
-  - *Residencia preferida:* `100` si coinciden en primera preferencia, `80` si coincide con preferencia secundaria o alguno eligió `no-preference`, `35` si no coinciden.
+  - _Sueño:_ `100` si coincide exacto (`early-bird` ↔ `early-bird`), `60` si uno es `balanced`, `15` si son opuestos (`early-bird` ↔ `night-owl`). Ajuste ligero por sensibilidad a luz/alarma.
+  - _Limpieza:_ `100 - |cleanlinessA - cleanlinessB| * 22` (acotado entre `10` y `100`).
+  - _Ruido e invitados:_ Combina coincidencia en `noiseLevel` (`65%`) y `guestsPolicy` (`35%`).
+  - _Residencia preferida:_ `100` si coinciden en primera preferencia, `80` si coincide con preferencia secundaria o alguno eligió `no-preference`, `35` si no coinciden.
 - **Resultado:** `totalScore` redondeado (`0–100`), listado `dimensions[]` con estado (`aligned`, `neutral`, `friction`) y `highlights[]` legibles (ej. `"Same preferred dorm: Myer Hall"`).
 - **Ordenamiento en Discover:** Descendente por `totalScore` (desempate por coincidencias en primera residencia y actividad reciente).
 
@@ -103,6 +103,7 @@ sequenceDiagram
 ```
 
 ### Reglas Críticas del Chat
+
 - Un `like` unidireccional **nunca** crea conversación ni aparece en `/matches`.
 - Solo cuando `submitSwipe` devuelve `isMutualMatch: true` (o al consultar `/matches` activos), el usuario desbloquea el canal de mensajes.
 - Si el usuario ejecuta **Unmatch** desde `/chat/[matchId]`, la conversación desaparece inmediatamente de `/matches` y cualquier acceso posterior a esa URL muestra el estado bloqueado.

@@ -8,18 +8,18 @@ Este documento define las interfaces TypeScript y endpoints HTTP que `src/lib/re
 
 Identificadores canónicos (`ResidenceId`) en `src/domain/residence/`:
 
-| ID | Nombre Visible (UI) | Categoría |
-| :--- | :--- | :--- |
-| `brinser` | Brinser Residence Hall | Traditional / ILU Suites |
-| `founders` | Founders Residence Hall | Traditional Hall |
-| `myer` | Myer Residence Hall | Traditional Hall |
-| `ober` | Ober Residence Hall | Traditional Hall |
-| `royer` | Royer Residence Hall | Traditional Hall |
-| `schlosser` | Schlosser Residence Hall | Traditional Hall |
-| `hackman` | Vera Hackman Apartments | Upperclassmen Apartments |
-| `quads` | Schreiber Quadrangle (The Quads) | Townhouse / ILU |
-| `campus-houses` | Campus Houses | Independent Living |
-| `no-preference` | Open / No Preference | Flexible |
+| ID              | Nombre Visible (UI)              | Categoría                |
+| :-------------- | :------------------------------- | :----------------------- |
+| `brinser`       | Brinser Residence Hall           | Traditional / ILU Suites |
+| `founders`      | Founders Residence Hall          | Traditional Hall         |
+| `myer`          | Myer Residence Hall              | Traditional Hall         |
+| `ober`          | Ober Residence Hall              | Traditional Hall         |
+| `royer`         | Royer Residence Hall             | Traditional Hall         |
+| `schlosser`     | Schlosser Residence Hall         | Traditional Hall         |
+| `hackman`       | Vera Hackman Apartments          | Upperclassmen Apartments |
+| `quads`         | Schreiber Quadrangle (The Quads) | Townhouse / ILU          |
+| `campus-houses` | Campus Houses                    | Independent Living       |
+| `no-preference` | Open / No Preference             | Flexible                 |
 
 ---
 
@@ -112,19 +112,19 @@ export interface ChatMessage {
 
 ## 3. Endpoints REST Propuestos
 
-| Dominio | Método y Ruta | Request / Query | Response Esperada |
-| :--- | :--- | :--- | :--- |
-| **Auth** | `POST /auth/request-otp` | `{ email }` (solo `@etown.edu`) | `{ sent: true, expiresInSeconds: number }` |
-| **Auth** | `POST /auth/verify-otp` | `{ email, code }` | `{ sessionToken, student: StudentProfile }` |
-| **Auth** | `POST /auth/logout` | — | `{ ok: true }` |
-| **Profile** | `GET /me` | — | `StudentProfile` |
-| **Profile** | `PATCH /me` | `Partial<StudentProfile>` | `StudentProfile` |
-| **Discover** | `GET /discover` | `?residence=&minScore=&year=` | `{ candidates: DiscoverCandidate[] }` (ordenados desc. por score) |
-| **Swipes** | `POST /swipes` | `{ targetStudentId, decision: 'like' \| 'pass' }` | `{ isMutualMatch: boolean, match?: MutualMatch }` |
-| **Matches** | `GET /matches` | — | `{ matches: MutualMatch[] }` |
-| **Matches** | `DELETE /matches/:matchId` | — | `{ unmatched: true }` |
-| **Chat** | `GET /matches/:matchId/messages` | `?cursor=` | `200 { match, messages }` o `403 { code: 'NOT_MUTUAL_MATCH' }` |
-| **Chat** | `POST /matches/:matchId/messages` | `{ body: string }` | `201 ChatMessage` o `403 { code: 'NOT_MUTUAL_MATCH' }` |
+| Dominio      | Método y Ruta                     | Request / Query                                   | Response Esperada                                                 |
+| :----------- | :-------------------------------- | :------------------------------------------------ | :---------------------------------------------------------------- |
+| **Auth**     | `POST /auth/request-otp`          | `{ email }` (solo `@etown.edu`)                   | `{ sent: true, expiresInSeconds: number }`                        |
+| **Auth**     | `POST /auth/verify-otp`           | `{ email, code }`                                 | `{ sessionToken, student: StudentProfile }`                       |
+| **Auth**     | `POST /auth/logout`               | —                                                 | `{ ok: true }`                                                    |
+| **Profile**  | `GET /me`                         | —                                                 | `StudentProfile`                                                  |
+| **Profile**  | `PATCH /me`                       | `Partial<StudentProfile>`                         | `StudentProfile`                                                  |
+| **Discover** | `GET /discover`                   | `?residence=&minScore=&year=`                     | `{ candidates: DiscoverCandidate[] }` (ordenados desc. por score) |
+| **Swipes**   | `POST /swipes`                    | `{ targetStudentId, decision: 'like' \| 'pass' }` | `{ isMutualMatch: boolean, match?: MutualMatch }`                 |
+| **Matches**  | `GET /matches`                    | —                                                 | `{ matches: MutualMatch[] }`                                      |
+| **Matches**  | `DELETE /matches/:matchId`        | —                                                 | `{ unmatched: true }`                                             |
+| **Chat**     | `GET /matches/:matchId/messages`  | `?cursor=`                                        | `200 { match, messages }` o `403 { code: 'NOT_MUTUAL_MATCH' }`    |
+| **Chat**     | `POST /matches/:matchId/messages` | `{ body: string }`                                | `201 ChatMessage` o `403 { code: 'NOT_MUTUAL_MATCH' }`            |
 
 ---
 
@@ -132,4 +132,4 @@ export interface ChatMessage {
 
 - En modo `mock` (`NEXT_PUBLIC_API_MODE=mock`):
   - Cualquier correo válido `@etown.edu` puede iniciar sesión usando el código OTP de prueba `123456`.
-  - Se incluye un dataset semilla realista de estudiantes de Elizabethtown College distribuidos entre *Myer Hall*, *Founders Hall*, *Schlosser Hall*, *Vera Hackman* y *The Quads*, incluyendo al menos dos perfiles configurados para generar **match mutuo** inmediato al hacer *Like* y un match activo previo para pruebas de chat.
+  - Se incluye un dataset semilla realista de estudiantes de Elizabethtown College distribuidos entre _Myer Hall_, _Founders Hall_, _Schlosser Hall_, _Vera Hackman_ y _The Quads_, incluyendo al menos dos perfiles configurados para generar **match mutuo** inmediato al hacer _Like_ y un match activo previo para pruebas de chat.
