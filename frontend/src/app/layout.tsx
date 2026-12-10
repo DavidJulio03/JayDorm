@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import { SessionProvider } from '@/lib/session';
 import { MotionProvider } from '@/shared/motion/motion-provider';
 import './globals.css';
 
@@ -26,7 +27,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${plusJakartaSans.variable} ${inter.variable}`}>
       <body className="bg-canvas text-ink min-h-screen font-sans antialiased">
-        <MotionProvider>{children}</MotionProvider>
+        <SessionProvider>
+          <MotionProvider>{children}</MotionProvider>
+        </SessionProvider>
       </body>
     </html>
   );

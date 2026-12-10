@@ -35,15 +35,27 @@ function stripMotionProps(props: Record<string, unknown>): Record<string, unknow
 
 type MotionTagComponent = React.FC<Record<string, unknown> & { children?: React.ReactNode }>;
 
+const cachedMotionTags = new Map<string, MotionTagComponent>();
+
+function getMotionComponent(tag: string): MotionTagComponent {
+  const existing = cachedMotionTags.get(tag);
+  if (existing) {
+    return existing;
+  }
+
+  const MockComponent: MotionTagComponent = ({ children, ...props }) => {
+    return React.createElement(tag, stripMotionProps(props), children);
+  };
+  MockComponent.displayName = `MockMotion.${tag}`;
+  cachedMotionTags.set(tag, MockComponent);
+  return MockComponent;
+}
+
 export const motion = new Proxy<Record<string, MotionTagComponent>>(
   {},
   {
     get(_target, tag: string) {
-      const MockComponent: MotionTagComponent = ({ children, ...props }) => {
-        return React.createElement(tag, stripMotionProps(props), children);
-      };
-      MockComponent.displayName = `MockMotion.${tag}`;
-      return MockComponent;
+      return getMotionComponent(tag);
     },
   },
 );

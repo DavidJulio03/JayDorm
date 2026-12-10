@@ -84,3 +84,17 @@
   - `AGENTS.md`
   - `docs/CHANGELOG.md`
 - **Verificación:** `pnpm test` (ESLint `--max-warnings=0`, Prettier `--check .`, `tsc --noEmit` y Vitest con guardias `max-lines`, `module-boundaries` y `docs-sync`).
+
+## [2026-12-10] Fase 4 — Repositorios (Mock/HTTP), AppShell, Auth `@etown.edu` y Onboarding (TDD)
+
+- **Resumen:** Se implementó la capa desacoplada de repositorios (`mock` con persistencia segura y `http` tipado contra `docs/API_CONTRACT.md`), `SessionProvider` en el layout raíz, el shell de navegación responsivo (`AppShell`, `SidebarNav`, `BottomNav`), el flujo completo de verificación exclusiva `@etown.edu` + OTP (`/login` y `AuthGate` para rutas protegidas) y el wizard guiado de onboarding de 6 pasos (`/onboarding`). También se estabilizó la caché por tag en `tests/setup/motion-mock.tsx` para evitar desmontajes durante escritura controlada en tests de formularios animados, se configuró el reporter de Playwright en `playwright.config.ts` (`[['list'], ['html', { open: 'never' }]]`) y se ajustó `--color-match-high` a `#047857` para garantizar contraste WCAG 2 AA sobre botones `match`.
+- **Archivos creados/actualizados:**
+  - `playwright.config.ts`, `src/app/globals.css`, `docs/DESIGN_SYSTEM.md`
+  - `src/lib/api/http-client.ts`, `src/lib/repositories/{types,mock-seed,mock-storage,mock-repository,http-repository,index}.ts`, `src/lib/session/{session-context.tsx,index.ts}`
+  - `src/shared/layout/{nav-items.ts,sidebar-nav.tsx,bottom-nav.tsx,app-shell.tsx,index.ts}`
+  - `src/features/auth/{types.ts,hooks/use-etown-auth.ts,components/etown-login-form.tsx,components/auth-gate.tsx,components/login-screen.tsx,index.ts}`
+  - `src/features/onboarding/{types.ts,utils/onboarding-validation.ts,hooks/use-onboarding-wizard.ts,steps/*.tsx,components/onboarding-wizard.tsx,components/onboarding-screen.tsx,index.ts}`
+  - `src/app/layout.tsx`, `src/app/(auth)/login/page.tsx`, `src/app/onboarding/page.tsx`, `src/app/(main)/{layout.tsx,protected-shell.tsx,discover/page.tsx}`
+  - `tests/setup/motion-mock.tsx`, `tests/unit/repositories/mock-repository.test.ts`, `tests/integration/{app-shell.test.tsx,auth.flow.test.tsx,onboarding.flow.test.tsx}`, `tests/e2e/verification-and-onboarding.spec.ts`
+  - `docs/FILE_CATALOG.md`, `docs/features/{auth,onboarding}.md`, `docs/README.md`, `docs/CHANGELOG.md`
+- **Verificación:** `pnpm test` (ESLint `--max-warnings=0`, Prettier, `tsc --noEmit` y Vitest con `axe-core` + guardias arquitectónicos), `pnpm build` y `pnpm test:e2e` en desktop y mobile.

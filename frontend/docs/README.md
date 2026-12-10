@@ -49,6 +49,6 @@ Cada modificación en `frontend/` requiere obligatoriamente actualizar en el mis
 
 ## Estado Actual del Proyecto
 
-- **Fase actual:** Fase 3 completada — Dominio puro completo (`residence`, `student` `@etown.edu`, motor `compatibility`, reglas de `match` y chat) y Design System (`shared/ui` + presets `shared/motion`) implementados y verificados bajo TDD estricto.
-- **Siguiente fase:** Fase 4 — Capa de repositorios (`mock`/`api`) y features de Autenticación `@etown.edu` (`/login`) + Onboarding de 6 pasos (`/onboarding`) bajo TDD.
-- **Módulos de producto (`src/features/`):** En estado `[Planificado]` hasta iniciar Fases 4–7.
+- **Fase actual:** Fase 4 completada — Capa de repositorios (`mock` y `http`), `SessionProvider`, shell responsivo (`AppShell`, `SidebarNav`, `BottomNav`), autenticación `@etown.edu` (`/login`, `AuthGate`) y wizard de onboarding de 6 pasos (`/onboarding`) implementados y verificados bajo TDD estricto + Playwright E2E.
+- **Siguiente fase:** Fase 5 — Feature `discover` (`/discover`: _swipe deck_ ordenado por compatibilidad con Framer Motion, filtros y modal de match/detalle).
+- **Módulos pendientes (`src/features/`):** `discover`, `matches`, `chat`, `profile` en estado `[Planificado]` hasta Fases 5–7.

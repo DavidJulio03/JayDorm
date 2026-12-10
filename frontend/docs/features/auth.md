@@ -1,8 +1,8 @@
 # Feature: Autenticación y Verificación `@etown.edu` (`auth`)
 
-- **Estado:** `[Planificado — Fase 4]`
-- **Rutas:** `/` (Landing pública / redirección) y `/login`
-- **Módulo fuente previsto:** `src/features/auth/` + `src/domain/student/`
+- **Estado:** `[Implementado — Fase 4]`
+- **Rutas:** `/` (Landing pública), `/login` (`src/app/(auth)/login/page.tsx`) y guardia de `(main)` (`src/app/(main)/protected-shell.tsx`)
+- **Módulos fuente:** `src/features/auth/` (`index.ts`, `types.ts`, `hooks/use-etown-auth.ts`, `components/{etown-login-form,auth-gate,login-screen}.tsx`), `src/lib/session/` y `src/domain/student/`
 
 ---
 
@@ -34,7 +34,7 @@ Garantizar que **solo estudiantes verificados de Elizabethtown College (`@etown.
 
 ---
 
-## 4. Casos de Test TDD Obligatorios (Escribir ANTES en Fase 4)
+## 4. Casos de Test TDD Implementados (`tests/integration/auth.flow.test.tsx` + E2E)
 
 1. Rechaza correos personales (`student@gmail.com`) mostrando mensaje claro de exclusividad `@etown.edu` y sin avanzar al paso OTP.
 2. Normaliza espacios y mayúsculas (` Alex.Jay@ETOWN.EDU`) aceptándolo como válido y enviando OTP.

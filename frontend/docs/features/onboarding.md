@@ -1,8 +1,8 @@
 # Feature: Onboarding de Convivencia (`onboarding`)
 
-- **Estado:** `[Planificado — Fase 4]`
-- **Ruta:** `/onboarding`
-- **Módulo fuente previsto:** `src/features/onboarding/` + `src/domain/residence/` + `src/domain/student/`
+- **Estado:** `[Implementado — Fase 4]`
+- **Ruta:** `/onboarding` (`src/app/onboarding/page.tsx`)
+- **Módulos fuente:** `src/features/onboarding/` (`index.ts`, `types.ts`, `utils/onboarding-validation.ts`, `hooks/use-onboarding-wizard.ts`, `steps/*.tsx`, `components/{onboarding-wizard,onboarding-screen}.tsx`), `src/domain/residence/` y `src/domain/compatibility/`
 
 ---
 
@@ -33,7 +33,7 @@ Recoger en menos de 2 minutos los datos académicos, hábitos reales de conviven
 
 ---
 
-## 4. Casos de Test TDD Obligatorios (Escribir ANTES en Fase 4)
+## 4. Casos de Test TDD Implementados (`tests/integration/onboarding.flow.test.tsx` + E2E)
 
 1. Bloquea avanzar del Paso 1 si faltan campos obligatorios mostrando errores vinculados por campo.
 2. Permite navegar hacia adelante y atrás conservando las selecciones previas de sueño, limpieza y ruido.

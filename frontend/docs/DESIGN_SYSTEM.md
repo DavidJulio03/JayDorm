@@ -19,7 +19,7 @@ Todos los tokens se definen CSS-first en `src/app/globals.css` dentro de `@theme
 | `--color-surface`    | `#FFFFFF` | Tarjetas de perfil, modales y paneles laterales                       |
 | `--color-ink`        | `#0F172A` | Texto base de párrafos                                                |
 | `--color-ink-muted`  | `#475569` | Metadatos secundarios, subtítulos y etiquetas                         |
-| `--color-match-high` | `#0F9D6E` | Compatibilidad alta (`>= 80%`)                                        |
+| `--color-match-high` | `#047857` | Compatibilidad alta (`>= 80%`) y CTA `match` (contraste AA >= 4.5:1)  |
 | `--color-match-mid`  | `#D97706` | Compatibilidad media (`55% - 79%`)                                    |
 | `--color-match-low`  | `#64748B` | Compatibilidad baja (`< 55%`)                                         |
 
