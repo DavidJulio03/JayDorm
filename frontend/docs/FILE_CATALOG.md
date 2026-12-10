@@ -4,7 +4,7 @@
 
 ---
 
-## 1. Inventario Real Actual (Fase 2)
+## 1. Inventario Real Actual (Fase 3)
 
 ### Raíz de `frontend/`, Gobernanza y Configuración
 
@@ -36,21 +36,53 @@
 | `src/shared/motion/motion-provider.tsx` | Wrapper cliente `<MotionConfig reducedMotion="user">` de `motion/react`                  | Usado por `src/app/layout.tsx`                                                        |
 | `src/shared/utils/cn.ts`                | Helper `cn()` combinando `clsx` y `tailwind-merge`                                       | Probado en `tests/unit/cn.test.ts`                                                    |
 | `src/lib/env.ts`                        | Esquema Zod (`parseEnv`, `env`) para `NEXT_PUBLIC_API_MODE` y `NEXT_PUBLIC_API_BASE_URL` | Probado en `tests/unit/env.test.ts`                                                   |
+| `src/domain/residence/residences.ts`    | Catálogo oficial de 10 opciones de residencia de Etown y `normalizePreferredResidences`  | Exportado por `src/domain/residence/index.ts`                                         |
+| `src/domain/residence/index.ts`         | API pública del dominio de residencias                                                   | Usado por `src/domain/student/` y `src/domain/compatibility/`                         |
+| `src/domain/student/types.ts`           | Tipos de estudiante, hábitos de convivencia y perfil público                             | Exportado por `src/domain/student/index.ts`                                           |
+| `src/domain/student/schemas.ts`         | Validación estricta `@etown.edu`, OTP, hábitos, pesos y `toPublicStudentProfile`         | Probado en `tests/unit/domain/student.test.ts`                                        |
+| `src/domain/student/index.ts`           | API pública del dominio de estudiante                                                    | Usado por `src/domain/compatibility/` y `src/domain/match/`                           |
+| `src/domain/compatibility/types.ts`     | Tipos de desglose de dimensiones y `DiscoverCandidate`                                   | Exportado por `src/domain/compatibility/index.ts`                                     |
+| `src/domain/compatibility/scorers.ts`   | Calculadores puros de sueño, limpieza, ruido e invitados y residencia Etown              | Usado por `src/domain/compatibility/engine.ts`                                        |
+| `src/domain/compatibility/engine.ts`    | `normalizeWeights`, `calculateCompatibility` y `rankDiscoverCandidates`                  | Probado en `tests/unit/domain/compatibility.test.ts`                                  |
+| `src/domain/compatibility/index.ts`     | API pública del motor de compatibilidad                                                  | Consumido por features y tests de dominio                                             |
+| `src/domain/match/types.ts`             | Tipos de `MutualMatch`, `ChatMessage`, `SwipeDecision` y elegibilidad                    | Exportado por `src/domain/match/index.ts`                                             |
+| `src/domain/match/rules.ts`             | Candado `canOpenMatchChat`, `chatMessageBodySchema` y `buildChatIcebreakers`             | Probado en `tests/unit/domain/match.test.ts`                                          |
+| `src/domain/match/index.ts`             | API pública del dominio de match y chat                                                  | Consumido por futuros módulos `matches` y `chat`                                      |
+| `src/shared/motion/presets.ts`          | `SPRING_CARD`, `SWIPE_THRESHOLDS`, `getSwipeDirection`, `MATCH_POP`, `getStepTransition` | Exportado por `src/shared/motion/index.ts`; usado por `src/shared/ui/modal.tsx`       |
+| `src/shared/motion/index.ts`            | API pública de `MotionProvider` y presets de Framer Motion                               | Usado por `src/shared/ui/` y probado en `tests/unit/motion-presets.test.ts`           |
+| `src/shared/ui/button.tsx`              | Botón accesible con 5 variantes, tamaños e indicador `isLoading`                         | Exportado por `src/shared/ui/index.ts`; usado por `empty-state.tsx`                   |
+| `src/shared/ui/badge.tsx`               | Badges `@etown.edu`, `% Match` semántico (`high`/`mid`/`low`), residencia y neutral      | Exportado por `src/shared/ui/index.ts`                                                |
+| `src/shared/ui/card.tsx`                | Contenedor de superficie elevada con tag semántico configurable                          | Exportado por `src/shared/ui/index.ts`                                                |
+| `src/shared/ui/avatar.tsx`              | Avatar con `next/image` (`unoptimized`) y respaldo automático por iniciales              | Exportado por `src/shared/ui/index.ts`                                                |
+| `src/shared/ui/input.tsx`               | Campo de texto con `<label>`, `hint`, `error` (`role="alert"`) y `aria-describedby`      | Exportado por `src/shared/ui/index.ts`                                                |
+| `src/shared/ui/select.tsx`              | Selector accesible con `<label>`, opciones, `hint` y `error`                             | Exportado por `src/shared/ui/index.ts`                                                |
+| `src/shared/ui/progress-bar.tsx`        | Barra de progreso accesible (`role="progressbar"`) para pasos del wizard                 | Exportado por `src/shared/ui/index.ts`                                                |
+| `src/shared/ui/empty-state.tsx`         | Estado vacío centrado con título, descripción y acción opcional                          | Usa `src/shared/ui/button.tsx`; exportado por `src/shared/ui/index.ts`                |
+| `src/shared/ui/skeleton.tsx`            | Marcador de carga decorativo (`aria-hidden="true"`)                                      | Exportado por `src/shared/ui/index.ts`                                                |
+| `src/shared/ui/modal.tsx`               | Diálogo animado accesible con cierre `Escape`/backdrop y restauración de foco            | Usa `src/shared/motion/index.ts`; exportado por `src/shared/ui/index.ts`              |
+| `src/shared/ui/index.ts`                | API pública de primitivas del Design System                                              | Probado en `tests/integration/ui-*.test.tsx`                                          |
 
 ### Suite de Verificación y Arquitectura (`tests/`)
 
-| Ruta                                           | Propósito                                                                    | Conecta con / Referenciado por                         |
-| :--------------------------------------------- | :--------------------------------------------------------------------------- | :----------------------------------------------------- |
-| `tests/setup/vitest.setup.ts`                  | Registra `jest-dom`, `cleanup`, mocks de `next/font/google` y `motion/react` | Cargado por `vitest.config.ts`                         |
-| `tests/setup/motion-mock.tsx`                  | Mock accesible de `motion/react` preservando roles y atributos en JSDOM      | Importado por `tests/setup/vitest.setup.ts`            |
-| `tests/setup/a11y.ts`                          | Helper `expectNoA11yViolations` usando `axe-core` en JSDOM                   | Importado por `tests/integration/*.test.tsx`           |
-| `tests/architecture/max-lines.test.ts`         | Guardia automático que falla si algún archivo propio excede 400 líneas       | Ejecutado en `pnpm test:unit` y `pnpm test`            |
-| `tests/architecture/module-boundaries.test.ts` | Valida dirección estricta de dependencias y fronteras entre features         | Ejecutado en `pnpm test:unit` y `pnpm test`            |
-| `tests/architecture/docs-sync.test.ts`         | Exige registro 1:1 de archivos en este catálogo y specs en `docs/features/`  | Lee `docs/FILE_CATALOG.md` y escanea `src/` y `tests/` |
-| `tests/unit/cn.test.ts`                        | Tests unitarios de fusión y resolución de clases Tailwind                    | Cubre `src/shared/utils/cn.ts`                         |
-| `tests/unit/env.test.ts`                       | Tests unitarios de validación de variables de entorno con Zod                | Cubre `src/lib/env.ts`                                 |
-| `tests/integration/home.smoke.test.tsx`        | Test de flujo/a11y desde POV usuario para la landing `/`                     | Cubre `src/app/page.tsx` y `tests/setup/a11y.ts`       |
-| `tests/e2e/smoke.spec.ts`                      | Test E2E Playwright + `@axe-core/playwright` sobre `/`                       | Ejecutado en `pnpm test:e2e`                           |
+| Ruta                                            | Propósito                                                                    | Conecta con / Referenciado por                         |
+| :---------------------------------------------- | :--------------------------------------------------------------------------- | :----------------------------------------------------- |
+| `tests/setup/vitest.setup.ts`                   | Registra `jest-dom`, `cleanup`, mocks de `next/font/google` y `motion/react` | Cargado por `vitest.config.ts`                         |
+| `tests/setup/motion-mock.tsx`                   | Mock accesible de `motion/react` preservando roles y atributos en JSDOM      | Importado por `tests/setup/vitest.setup.ts`            |
+| `tests/setup/a11y.ts`                           | Helper `expectNoA11yViolations` usando `axe-core` en JSDOM                   | Importado por `tests/integration/*.test.tsx`           |
+| `tests/architecture/max-lines.test.ts`          | Guardia automático que falla si algún archivo propio excede 400 líneas       | Ejecutado en `pnpm test:unit` y `pnpm test`            |
+| `tests/architecture/module-boundaries.test.ts`  | Valida dirección estricta de dependencias y fronteras entre features         | Ejecutado en `pnpm test:unit` y `pnpm test`            |
+| `tests/architecture/docs-sync.test.ts`          | Exige registro 1:1 de archivos en este catálogo y specs en `docs/features/`  | Lee `docs/FILE_CATALOG.md` y escanea `src/` y `tests/` |
+| `tests/unit/cn.test.ts`                         | Tests unitarios de fusión y resolución de clases Tailwind                    | Cubre `src/shared/utils/cn.ts`                         |
+| `tests/unit/env.test.ts`                        | Tests unitarios de validación de variables de entorno con Zod                | Cubre `src/lib/env.ts`                                 |
+| `tests/unit/domain/residence.test.ts`           | Tests de catálogo Etown, validación y normalización de residencias           | Cubre `src/domain/residence/`                          |
+| `tests/unit/domain/student.test.ts`             | Tests de normalización `@etown.edu`, OTP, hábitos, pesos y vista pública     | Cubre `src/domain/student/`                            |
+| `tests/unit/domain/compatibility.test.ts`       | Tests de pesos, 4 dimensiones de compatibilidad y ranking Discover           | Cubre `src/domain/compatibility/`                      |
+| `tests/unit/domain/match.test.ts`               | Tests de candado de match mutuo, validación de mensajes e icebreakers        | Cubre `src/domain/match/`                              |
+| `tests/unit/motion-presets.test.ts`             | Tests de umbrales swipe, `getSwipeDirection` y propiedades GPU-safe          | Cubre `src/shared/motion/`                             |
+| `tests/integration/home.smoke.test.tsx`         | Test de flujo/a11y desde POV usuario para la landing `/`                     | Cubre `src/app/page.tsx` y `tests/setup/a11y.ts`       |
+| `tests/integration/ui-primitives.test.tsx`      | Tests de interacción y a11y para `Button`, `Badge`, `Card`, `Avatar`, etc.   | Cubre `src/shared/ui/` y `tests/setup/a11y.ts`         |
+| `tests/integration/ui-forms-and-modal.test.tsx` | Tests de `Input`, `Select` y ciclo completo de foco/cierre en `Modal`        | Cubre `src/shared/ui/` y `tests/setup/a11y.ts`         |
+| `tests/e2e/smoke.spec.ts`                       | Test E2E Playwright + `@axe-core/playwright` sobre `/`                       | Ejecutado en `pnpm test:e2e`                           |
 
 ### Documentación Base (`docs/`)
 
@@ -89,13 +121,12 @@
 
 ---
 
-## 2. Arquitectura de Código Planificada `[Planificado — Fase 3+]`
+## 2. Arquitectura de Código Planificada `[Planificado — Fase 4+]`
 
-Las siguientes rutas **aún no existen** y se registrarán en la Sección 1 conforme se creen bajo TDD en las Fases 3 a 7:
+Las siguientes rutas **aún no existen** y se registrarán en la Sección 1 conforme se creen bajo TDD en las Fases 4 a 7:
 
 - **Rutas adicionales Next.js (`src/app/`) `[Planificado]`:** `(auth)/login/page.tsx`, `onboarding/page.tsx`, `(main)/layout.tsx`, `(main)/discover/page.tsx`, `(main)/matches/page.tsx`, `(main)/chat/[matchId]/page.tsx`, `(main)/profile/page.tsx`.
-- **Dominio puro (`src/domain/`) `[Planificado]`:** `student/` (validación `@etown.edu` + Zod), `residence/` (9 residencias de Elizabethtown College + `no-preference`), `compatibility/` (motor de score 0–100% y desglose), `match/` (estado de match mutuo y regla de acceso al chat).
 - **Features (`src/features/`) `[Planificado]`:** `auth/`, `onboarding/`, `discover/`, `matches/`, `chat/`, `profile/` (cada uno con `index.ts`, `components/`, `hooks/`, `types.ts`).
-- **Compartidos adicionales (`src/shared/`) `[Planificado]`:** `ui/`, `motion/` (presets de swipe y transiciones), `layout/`, `hooks/`.
+- **Compartidos adicionales (`src/shared/`) `[Planificado]`:** `layout/` (`AppShell`, `BottomNav`, `SidebarNav`), `hooks/`.
 - **Infraestructura adicional (`src/lib/`) `[Planificado]`:** `api/`, `repositories/` (`mock` y `http`).
 - **Tests funcionales y E2E `[Planificado]`:** `tests/integration/*.flow.test.tsx`, `tests/e2e/verification-and-onboarding.spec.ts`, `tests/e2e/swipe-and-match.spec.ts`, `tests/e2e/mutual-chat-gate.spec.ts`.

@@ -57,8 +57,8 @@ Componentes base accesibles construidos con Tailwind v4 y `cn()` (`clsx` + `tail
 - `Button`: variantes `primary`, `secondary`, `ghost`, `danger`, `match`, tamaños `sm | md | lg`, estado `isLoading` accesible.
 - `Badge`: variantes `verified` (icono check `@etown.edu`), `compatibility` (color automático según score), `residence`, `neutral`.
 - `Card`: contenedor de superficie elevada con radios `rounded-2xl` y borde limpio.
-- `Avatar`: imagen optimizada con iniciales de respaldo y tamaño consistente.
-- `Modal` / `Sheet`: diálogos accesibles (`role="dialog"`, `aria-modal="true"`, trap de foco y cierre con `Escape`).
+- `Avatar`: imagen optimizada con `next/image` (`unoptimized`) y iniciales de respaldo consistentes.
+- `Modal`: diálogo accesible (`role="dialog"`, `aria-modal="true"`, cierre por `Escape`/backdrop y restauración de foco al disparador).
 - `Input`, `Select`, `ProgressBar`, `EmptyState`, `Skeleton`: controles semánticos con etiquetas vinculadas (`htmlFor` + `aria-describedby` para errores).
 
 ---
@@ -67,12 +67,13 @@ Componentes base accesibles construidos con Tailwind v4 y `cn()` (`clsx` + `tail
 
 Todas las animaciones importan desde `motion/react` y quedan envueltas en `<MotionProvider>` (`<MotionConfig reducedMotion="user">`):
 
-| Preset / Utilidad  | Propósito                                         | Regla Técnica                                                                                  |
-| :----------------- | :------------------------------------------------ | :--------------------------------------------------------------------------------------------- |
-| `SPRING_CARD`      | Física de retorno y salida de tarjetas swipe      | `stiffness: 320, damping: 28`; solo `x`, `rotate`, `opacity`                                   |
-| `SWIPE_THRESHOLDS` | Umbrales de decisión en Discover                  | `distancePx: 115`, `velocityPx: 500`                                                           |
-| `STEP_TRANSITION`  | Transición direccional en Wizard de Onboarding    | Desplazamiento horizontal corto (`x: ±24`, `opacity`) con `AnimatePresence mode="wait"`        |
-| `MATCH_POP`        | Aparición del modal de celebración de match mutuo | Escala sutil (`0.94 -> 1`) + `opacity`                                                         |
-| `useReducedMotion` | Adaptación de gestos y confeti/partículas         | Desactiva desplazamientos o efectos decorativos cuando el usuario prefiere movimiento reducido |
+| Preset / Utilidad   | Propósito                                             | Regla Técnica                                                                                  |
+| :------------------ | :---------------------------------------------------- | :--------------------------------------------------------------------------------------------- |
+| `SPRING_CARD`       | Física de retorno y salida de tarjetas swipe          | `stiffness: 320, damping: 28`; solo `x`, `rotate`, `opacity`                                   |
+| `SWIPE_THRESHOLDS`  | Umbrales de decisión en Discover                      | `distancePx: 115`, `velocityPx: 500`                                                           |
+| `getSwipeDirection` | Evalúa offset/velocidad a `'like'`, `'pass'` o `null` | Función pura reutilizable en gestos táctiles                                                   |
+| `getStepTransition` | Transición direccional en Wizard de Onboarding        | Desplazamiento horizontal corto (`x: ±24`, `opacity`) según dirección `forward`/`backward`     |
+| `MATCH_POP`         | Aparición del modal de celebración de match mutuo     | Escala sutil (`0.94 -> 1`) + `opacity`                                                         |
+| `useReducedMotion`  | Adaptación de gestos y confeti/partículas             | Desactiva desplazamientos o efectos decorativos cuando el usuario prefiere movimiento reducido |
 
 > **Prohibición:** Nunca animar `width`, `height`, `top`, `left` ni propiedades que disparen _layout thrashing_.

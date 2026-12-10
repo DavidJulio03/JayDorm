@@ -61,3 +61,18 @@
   - `tests/unit/cn.test.ts`, `tests/unit/env.test.ts`, `tests/integration/home.smoke.test.tsx`, `tests/e2e/smoke.spec.ts`
   - `AGENTS.md`, `README.md`, `docs/README.md`, `docs/FILE_CATALOG.md`, `docs/TESTING_AND_QUALITY.md`, `docs/CHANGELOG.md`, `docs/features/*.md`
 - **Verificación:** `pnpm test` (lint, format:check, typecheck y Vitest), `pnpm build` y verificación de alcance `git status`.
+
+## [2026-12-10] Fase 3 — Dominio Puro y Design System UI/Motion (TDD)
+
+- **Resumen:** Se implementaron mediante slices verticales TDD (Red → Green) los cuatro módulos de dominio puro (`residence` con las 10 opciones canónicas de Elizabethtown College, `student` con normalización y validación estricta `@etown.edu`, `compatibility` con ponderación transparente y ranking Discover, y `match` con candado de chat mutuo, esquema de mensajes e icebreakers), junto con los presets GPU-safe de Framer Motion (`shared/motion`) y las 10 primitivas accesibles del Design System (`shared/ui`).
+- **Archivos creados/actualizados:**
+  - `src/domain/residence/residences.ts`, `src/domain/residence/index.ts`
+  - `src/domain/student/types.ts`, `src/domain/student/schemas.ts`, `src/domain/student/index.ts`
+  - `src/domain/compatibility/types.ts`, `src/domain/compatibility/scorers.ts`, `src/domain/compatibility/engine.ts`, `src/domain/compatibility/index.ts`
+  - `src/domain/match/types.ts`, `src/domain/match/rules.ts`, `src/domain/match/index.ts`
+  - `src/shared/motion/presets.ts`, `src/shared/motion/index.ts`
+  - `src/shared/ui/button.tsx`, `src/shared/ui/badge.tsx`, `src/shared/ui/card.tsx`, `src/shared/ui/avatar.tsx`, `src/shared/ui/input.tsx`, `src/shared/ui/select.tsx`, `src/shared/ui/progress-bar.tsx`, `src/shared/ui/empty-state.tsx`, `src/shared/ui/skeleton.tsx`, `src/shared/ui/modal.tsx`, `src/shared/ui/index.ts`
+  - `tests/unit/domain/residence.test.ts`, `tests/unit/domain/student.test.ts`, `tests/unit/domain/compatibility.test.ts`, `tests/unit/domain/match.test.ts`, `tests/unit/motion-presets.test.ts`
+  - `tests/integration/ui-primitives.test.tsx`, `tests/integration/ui-forms-and-modal.test.tsx`
+  - `docs/FILE_CATALOG.md`, `docs/DESIGN_SYSTEM.md`, `docs/README.md`, `docs/CHANGELOG.md`
+- **Verificación:** `pnpm test` (ESLint `--max-warnings=0`, Prettier, `tsc --noEmit` y Vitest con guardias arquitectónicos + `axe-core`), `pnpm build` y `pnpm test:e2e`.

@@ -49,6 +49,6 @@ Cada modificación en `frontend/` requiere obligatoriamente actualizar en el mis
 
 ## Estado Actual del Proyecto
 
-- **Fase actual:** Fase 2 completada — Base Next.js 16 + React 19 + TypeScript estricto + Tailwind CSS v4 + Motion (`motion/react`), Quality Gate completo (`pnpm test`) con ESLint/Prettier/TypeScript/Vitest y guardias automáticos activos en `tests/architecture/`, además de Playwright con `@axe-core/playwright`.
-- **Siguiente fase:** Fase 3 — Dominio puro (`student`, `residence`, `compatibility`, `match`) y Design System (`shared/ui`, `shared/motion`) bajo TDD estricto.
+- **Fase actual:** Fase 3 completada — Dominio puro completo (`residence`, `student` `@etown.edu`, motor `compatibility`, reglas de `match` y chat) y Design System (`shared/ui` + presets `shared/motion`) implementados y verificados bajo TDD estricto.
+- **Siguiente fase:** Fase 4 — Capa de repositorios (`mock`/`api`) y features de Autenticación `@etown.edu` (`/login`) + Onboarding de 6 pasos (`/onboarding`) bajo TDD.
 - **Módulos de producto (`src/features/`):** En estado `[Planificado]` hasta iniciar Fases 4–7.
