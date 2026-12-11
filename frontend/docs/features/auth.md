@@ -1,6 +1,6 @@
 # Feature: Autenticación y Verificación `@etown.edu` (`auth`)
 
-- **Estado:** `[Implementado — Fase 4]`
+- **Estado:** `[Implementado — Fase 4 | Unificado Dark Glassmorphism — Fase 10]`
 - **Rutas:** `/` (Landing pública), `/login` (`src/app/(auth)/login/page.tsx`) y guardia de `(main)` (`src/app/(main)/protected-shell.tsx`)
 - **Módulos fuente:** `src/features/auth/` (`index.ts`, `types.ts`, `hooks/use-etown-auth.ts`, `components/{etown-login-form,auth-gate,login-screen}.tsx`), `src/lib/session/` y `src/domain/student/`
 
@@ -14,10 +14,11 @@ Garantizar que **solo estudiantes verificados de Elizabethtown College (`@etown.
 
 ## 2. Componentes y Responsabilidades Previstas
 
-- `LandingHero` (Server Component en `/` o delegado): presenta la propuesta de valor exclusiva `@etown.edu`, las residencias soportadas y CTA directo hacia `/login` (o redirige a `/discover` / `/onboarding` si ya hay sesión).
-- `EtownLoginForm` (`'use client'`):
+- `LandingHero` (Server Component en `/` o delegado): presenta la propuesta de valor exclusiva `@etown.edu` dentro de un panel hero `.glass-panel` y 4 tarjetas de dimensiones en glassmorphism, con CTA alineado horizontalmente (`ArrowRight`) hacia `/login` y píldora de chat condicionado a match mutuo.
+- `LoginScreen` & `EtownLoginForm` (`'use client'`):
+  - Enlace `Back to JayDorm` con icono alineado horizontalmente, badge superior glass `Elizabethtown College Blue Jays` y tarjeta `.glass-panel`.
   - Paso A: captura de correo institucional (`@etown.edu`), normalización automática (`trim().toLowerCase()`) y validación inmediata con `etownEmailSchema`.
-  - Paso B: verificación de código OTP de 6 dígitos con opción de reenvío y cambio de correo.
+  - Paso B: banner `.glass-surface` con correo verificado, verificación OTP de 6 dígitos con opción de reenvío y cambio de correo.
 - `SessionGuard` / `AuthGate`: verifica sesión válida y estado `onboardingCompleted` para dirigir a `/onboarding` o `/discover`.
 
 ---

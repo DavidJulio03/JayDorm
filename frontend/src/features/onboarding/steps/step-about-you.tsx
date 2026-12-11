@@ -26,7 +26,7 @@ export function StepAboutYou({ draft, errors, onChange }: StepAboutYouProps) {
 
   return (
     <div className="space-y-4">
-      <div className="glass-surface flex items-center gap-4 rounded-xl p-3.5">
+      <div className="glass-surface flex items-center gap-4 rounded-2xl p-4">
         <Avatar name={draft.fullName || 'Blue Jay'} src={draft.avatarUrl || undefined} size="md" />
         <div className="min-w-0">
           <p className="text-etown-navy truncate text-sm font-semibold">
@@ -87,7 +87,7 @@ export function StepAboutYou({ draft, errors, onChange }: StepAboutYouProps) {
           value={draft.bio}
           onChange={(event) => onChange((prev) => ({ ...prev, bio: event.target.value }))}
           className={cn(
-            'text-etown-navy placeholder:text-ink-muted focus-visible:outline-jay-sky w-full rounded-xl border bg-white/[0.05] px-3.5 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-1',
+            'text-etown-navy placeholder:text-ink-muted focus-visible:outline-jay-sky w-full rounded-2xl border bg-white/[0.05] px-3.5 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-1',
             errors.bio ? 'border-etown-red' : 'border-white/14',
           )}
         />

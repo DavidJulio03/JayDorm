@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import { normalizeWeights } from '@/domain/compatibility';
 import type { CompatibilityWeights } from '@/domain/student';
-import { Button } from '@/shared/ui';
+import { Button, Slider } from '@/shared/ui';
 import type { OnboardingDraft, StepValidationErrors } from '../types';
 
 const WEIGHT_FIELDS: readonly {
@@ -46,6 +46,15 @@ const PRESETS: readonly { label: string; weights: CompatibilityWeights }[] = [
   },
 ];
 
+function isMatchingPreset(current: CompatibilityWeights, target: CompatibilityWeights): boolean {
+  return (
+    current.sleep === target.sleep &&
+    current.cleanliness === target.cleanliness &&
+    current.noise === target.noise &&
+    current.residence === target.residence
+  );
+}
+
 export interface StepWeightsProps {
   draft: OnboardingDraft;
   errors: StepValidationErrors;
@@ -63,7 +72,7 @@ export function StepWeights({ draft, errors, onChange }: StepWeightsProps) {
           <Button
             key={preset.label}
             type="button"
-            variant="secondary"
+            variant={isMatchingPreset(draft.weights, preset.weights) ? 'primary' : 'secondary'}
             size="sm"
             onClick={() => onChange((prev) => ({ ...prev, weights: { ...preset.weights } }))}
           >
@@ -78,42 +87,28 @@ export function StepWeights({ draft, errors, onChange }: StepWeightsProps) {
         </p>
       ) : null}
 
-      <div className="space-y-3.5">
+      <div className="space-y-3">
         {WEIGHT_FIELDS.map((field) => {
-          const sliderId = `${baseId}-${field.key}`;
           const normalizedPercent = Math.round(normalized[field.key] * 100);
 
           return (
-            <div
+            <Slider
               key={field.key}
-              className="border-etown-gray/60 bg-canvas space-y-1.5 rounded-xl border p-3.5"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <label htmlFor={sliderId} className="text-etown-navy text-sm font-semibold">
-                  {field.label}
-                </label>
-                <span className="font-display text-jay-sky text-sm font-bold">
-                  {normalizedPercent}%
-                </span>
-              </div>
-              <input
-                id={sliderId}
-                type="range"
-                min={0}
-                max={100}
-                step={5}
-                value={draft.weights[field.key]}
-                onChange={(event) => {
-                  const nextValue = Number(event.target.value);
-                  onChange((prev) => ({
-                    ...prev,
-                    weights: { ...prev.weights, [field.key]: nextValue },
-                  }));
-                }}
-                className="accent-etown-blue w-full"
-              />
-              <p className="text-ink-muted text-xs">{field.hint}</p>
-            </div>
+              id={`${baseId}-${field.key}`}
+              label={field.label}
+              min={0}
+              max={100}
+              step={5}
+              value={draft.weights[field.key]}
+              valueDisplay={`${normalizedPercent}%`}
+              hint={field.hint}
+              onValueChange={(nextValue) =>
+                onChange((prev) => ({
+                  ...prev,
+                  weights: { ...prev.weights, [field.key]: nextValue },
+                }))
+              }
+            />
           );
         })}
       </div>

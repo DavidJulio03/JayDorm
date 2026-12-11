@@ -57,7 +57,7 @@ export function MatchesWorkspace() {
 
       {status === 'empty' ? (
         <Card className="flex flex-col items-center justify-center px-6 py-10 text-center">
-          <div className="text-jay-sky mb-3">
+          <div className="border-jay-sky/25 bg-etown-blue/20 text-jay-sky mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl border">
             <HeartHandshake className="h-8 w-8" aria-hidden="true" />
           </div>
           <h2 className="font-display text-etown-navy text-lg font-bold">No mutual matches yet</h2>
@@ -68,7 +68,7 @@ export function MatchesWorkspace() {
           <div className="mt-5">
             <Link
               href="/discover"
-              className="bg-etown-blue hover:bg-etown-blue-hover focus-visible:outline-jay-sky inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/15 px-5 text-sm font-semibold text-white shadow-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="bg-etown-blue hover:bg-etown-blue-hover focus-visible:outline-jay-sky inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/15 px-5 text-sm font-semibold whitespace-nowrap text-white shadow-[0_8px_20px_rgba(29,94,214,0.3)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 [&>svg]:shrink-0"
             >
               <Compass className="h-4 w-4" aria-hidden="true" />
               Explore Discover

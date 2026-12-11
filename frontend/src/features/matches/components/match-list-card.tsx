@@ -28,7 +28,7 @@ export function MatchListCard({ match }: MatchListCardProps) {
     <Card
       as="article"
       aria-label={`Mutual match with ${peer.fullName}`}
-      className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+      className="flex flex-col gap-4 transition-colors hover:border-white/20 sm:flex-row sm:items-center sm:justify-between"
     >
       <div className="flex min-w-0 flex-1 items-start gap-3.5">
         <Avatar name={peer.fullName} src={peer.avatarUrl} size="md" />
@@ -48,7 +48,7 @@ export function MatchListCard({ match }: MatchListCardProps) {
             <Badge variant="compatibility" score={match.compatibilityScore} />
             <Badge variant="residence">{primaryResidence}</Badge>
             {match.unreadCount > 0 ? (
-              <span className="bg-etown-blue inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold text-white">
+              <span className="bg-etown-blue border-jay-sky/35 inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-semibold text-white">
                 {match.unreadCount} unread
               </span>
             ) : null}
@@ -76,7 +76,7 @@ export function MatchListCard({ match }: MatchListCardProps) {
       <Link
         href={`/chat/${match.matchId}`}
         aria-label={`Open chat with ${peer.fullName}`}
-        className="bg-etown-blue hover:bg-etown-blue-hover focus-visible:outline-jay-sky inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/15 px-4 text-sm font-semibold text-white shadow-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="bg-etown-blue hover:bg-etown-blue-hover focus-visible:outline-jay-sky inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/15 px-4 text-sm font-semibold whitespace-nowrap text-white shadow-[0_8px_20px_rgba(29,94,214,0.3)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 [&>svg]:shrink-0"
       >
         <MessageSquare className="h-4 w-4" aria-hidden="true" />
         Open Chat

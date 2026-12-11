@@ -22,7 +22,7 @@ export function ProfilePauseCard({
   const descriptionId = useId();
 
   return (
-    <Card className="border-etown-gray/80 bg-surface space-y-3 shadow-xs">
+    <Card className="space-y-3">
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
@@ -50,14 +50,14 @@ export function ProfilePauseCard({
           disabled={isUpdating}
           onClick={onToggle}
           className={cn(
-            'focus-visible:outline-etown-blue relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full p-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60',
+            'focus-visible:outline-jay-sky relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full p-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60',
             isPaused ? 'bg-etown-blue' : 'bg-white/25 ring-1 ring-white/20',
           )}
         >
           <span
             aria-hidden="true"
             className={cn(
-              'bg-surface block h-5 w-5 rounded-full shadow-xs transition-transform',
+              'block h-5 w-5 rounded-full bg-white shadow-sm transition-transform',
               isPaused ? 'translate-x-5' : 'translate-x-0',
             )}
           />

@@ -57,10 +57,10 @@ export function StepNoiseGuests({ draft, onChange }: StepNoiseGuestsProps) {
               <label
                 key={option.value}
                 className={cn(
-                  'flex cursor-pointer flex-col gap-1.5 rounded-xl border p-3.5 transition-colors',
+                  'flex cursor-pointer flex-col gap-1.5 rounded-2xl border p-4 transition-all',
                   selected
-                    ? 'border-jay-sky/50 bg-etown-blue/20'
-                    : 'border-white/12 bg-white/[0.04] hover:bg-white/[0.08]',
+                    ? 'border-jay-sky/55 bg-etown-blue/20 shadow-[0_0_20px_rgba(29,94,214,0.18)]'
+                    : 'border-white/10 bg-white/[0.04] hover:border-white/20 hover:bg-white/[0.08]',
                 )}
               >
                 <span className="flex items-center gap-2">
@@ -70,7 +70,7 @@ export function StepNoiseGuests({ draft, onChange }: StepNoiseGuestsProps) {
                     value={option.value}
                     checked={selected}
                     onChange={() => onChange((prev) => ({ ...prev, noiseLevel: option.value }))}
-                    className="accent-etown-blue h-4 w-4 shrink-0"
+                    className="accent-jay-sky h-4 w-4 shrink-0"
                   />
                   <span className="text-etown-navy text-sm font-semibold">{option.label}</span>
                 </span>
@@ -92,10 +92,10 @@ export function StepNoiseGuests({ draft, onChange }: StepNoiseGuestsProps) {
               <label
                 key={option.value}
                 className={cn(
-                  'flex cursor-pointer flex-col gap-1.5 rounded-xl border p-3.5 transition-colors',
+                  'flex cursor-pointer flex-col gap-1.5 rounded-2xl border p-4 transition-all',
                   selected
-                    ? 'border-jay-sky/50 bg-etown-blue/20'
-                    : 'border-white/12 bg-white/[0.04] hover:bg-white/[0.08]',
+                    ? 'border-jay-sky/55 bg-etown-blue/20 shadow-[0_0_20px_rgba(29,94,214,0.18)]'
+                    : 'border-white/10 bg-white/[0.04] hover:border-white/20 hover:bg-white/[0.08]',
                 )}
               >
                 <span className="flex items-center gap-2">
@@ -105,7 +105,7 @@ export function StepNoiseGuests({ draft, onChange }: StepNoiseGuestsProps) {
                     value={option.value}
                     checked={selected}
                     onChange={() => onChange((prev) => ({ ...prev, guestsPolicy: option.value }))}
-                    className="accent-etown-blue h-4 w-4 shrink-0"
+                    className="accent-jay-sky h-4 w-4 shrink-0"
                   />
                   <span className="text-etown-navy text-sm font-semibold">{option.label}</span>
                 </span>

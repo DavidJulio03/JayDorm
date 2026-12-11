@@ -48,11 +48,26 @@ describe('Profile editor, Discover recalculation, and visibility pause (user & a
 
     const previewCard = screen.getByRole('article', { name: /discover profile preview/i });
     expect(within(previewCard).getByText('Maya Patel')).toBeInTheDocument();
+    expect(within(previewCard).getByRole('img', { name: 'Maya Patel' })).toBeInTheDocument();
     expect(within(previewCard).getByText(/sophomore\s*·\s*computer science/i)).toBeInTheDocument();
     expect(within(previewCard).getByText(/myer hall/i)).toBeInTheDocument();
     expect(within(previewCard).getByText(/early bird/i)).toBeInTheDocument();
     expect(within(previewCard).getByText(/4\/5/i)).toBeInTheDocument();
     expect(within(previewCard).getByText(/jay lounge/i)).toBeInTheDocument();
+
+    for (const sliderName of [
+      /sleep schedule priority/i,
+      /cleanliness priority/i,
+      /noise & guests priority/i,
+      /preferred etown residence priority/i,
+    ]) {
+      expect(screen.getByRole('slider', { name: sliderName })).toHaveAttribute('aria-describedby');
+    }
+
+    const avatarInput = screen.getByLabelText(/avatar image url/i);
+    await user.clear(avatarInput);
+    await user.type(avatarInput, 'not-a-url');
+    expect(within(previewCard).getByRole('img', { name: 'Maya Patel' })).toBeInTheDocument();
 
     await expectNoA11yViolations(container);
   });

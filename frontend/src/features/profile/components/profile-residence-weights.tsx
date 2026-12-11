@@ -1,10 +1,20 @@
 import { useId } from 'react';
 import { normalizeWeights } from '@/domain/compatibility';
 import { ETOWN_RESIDENCES, type ResidenceId } from '@/domain/residence';
-import { Badge, Button } from '@/shared/ui';
+import type { CompatibilityWeights } from '@/domain/student';
+import { Badge, Button, Slider } from '@/shared/ui';
 import { cn } from '@/shared/utils/cn';
 import type { ProfileDraft, ProfileValidationErrors } from '../types';
 import { toggleProfileResidence, WEIGHT_FIELDS, WEIGHT_PRESETS } from '../utils/profile-validation';
+
+function isMatchingPreset(current: CompatibilityWeights, target: CompatibilityWeights): boolean {
+  return (
+    current.sleep === target.sleep &&
+    current.cleanliness === target.cleanliness &&
+    current.noise === target.noise &&
+    current.residence === target.residence
+  );
+}
 
 export interface ProfileResidenceWeightsProps {
   draft: ProfileDraft;
@@ -64,10 +74,10 @@ export function ProfileResidenceWeights({ draft, errors, onChange }: ProfileResi
                 disabled={isDisabled}
                 onClick={() => handleToggleResidence(residence.id)}
                 className={cn(
-                  'focus-visible:outline-etown-blue flex flex-col items-start gap-1 rounded-xl border p-3 text-left transition-colors focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-50',
+                  'focus-visible:outline-jay-sky flex flex-col items-start gap-1.5 rounded-2xl border p-3.5 text-left transition-all focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-50',
                   isSelected
-                    ? 'border-jay-sky/50 bg-etown-blue/20'
-                    : 'border-white/12 bg-white/[0.04] hover:bg-white/[0.08]',
+                    ? 'border-jay-sky/55 bg-etown-blue/20 shadow-[0_0_20px_rgba(29,94,214,0.18)]'
+                    : 'border-white/10 bg-white/[0.04] hover:border-white/20 hover:bg-white/[0.08]',
                 )}
               >
                 <span className="flex w-full items-center justify-between gap-2">
@@ -87,7 +97,7 @@ export function ProfileResidenceWeights({ draft, errors, onChange }: ProfileResi
         </div>
       </div>
 
-      <div className="space-y-3 border-t border-white/10 pt-5">
+      <div className="space-y-3.5 border-t border-white/10 pt-5">
         <div>
           <h2 className="font-display text-etown-navy text-base font-bold">
             Compatibility Weights
@@ -102,7 +112,7 @@ export function ProfileResidenceWeights({ draft, errors, onChange }: ProfileResi
             <Button
               key={preset.label}
               type="button"
-              variant="secondary"
+              variant={isMatchingPreset(draft.weights, preset.weights) ? 'primary' : 'secondary'}
               size="sm"
               onClick={() => onChange((prev) => ({ ...prev, weights: { ...preset.weights } }))}
             >
@@ -117,42 +127,28 @@ export function ProfileResidenceWeights({ draft, errors, onChange }: ProfileResi
           </p>
         ) : null}
 
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="space-y-3">
           {WEIGHT_FIELDS.map((field) => {
-            const sliderId = `${sliderBaseId}-${field.key}`;
             const normalizedPercent = Math.round(normalizedWeights[field.key] * 100);
 
             return (
-              <div
+              <Slider
                 key={field.key}
-                className="border-etown-gray/60 bg-canvas space-y-1.5 rounded-xl border p-3"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <label htmlFor={sliderId} className="text-etown-navy text-xs font-semibold">
-                    {field.label}
-                  </label>
-                  <span className="font-display text-jay-sky text-xs font-bold">
-                    {normalizedPercent}%
-                  </span>
-                </div>
-                <input
-                  id={sliderId}
-                  type="range"
-                  min={0}
-                  max={100}
-                  step={5}
-                  value={draft.weights[field.key]}
-                  onChange={(event) => {
-                    const nextValue = Number(event.target.value);
-                    onChange((prev) => ({
-                      ...prev,
-                      weights: { ...prev.weights, [field.key]: nextValue },
-                    }));
-                  }}
-                  className="accent-etown-blue w-full"
-                />
-                <p className="text-ink-muted text-[11px]">{field.hint}</p>
-              </div>
+                id={`${sliderBaseId}-${field.key}`}
+                label={field.label}
+                min={0}
+                max={100}
+                step={5}
+                value={draft.weights[field.key]}
+                valueDisplay={`${normalizedPercent}%`}
+                hint={field.hint}
+                onValueChange={(nextValue) =>
+                  onChange((prev) => ({
+                    ...prev,
+                    weights: { ...prev.weights, [field.key]: nextValue },
+                  }))
+                }
+              />
             );
           })}
         </div>

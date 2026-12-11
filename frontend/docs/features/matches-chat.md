@@ -1,6 +1,6 @@
 # Feature: Matches y Chat Condicionado a Match Mutuo (`matches` & `chat`)
 
-- **Estado:** `[Implementado — Fase 6]`
+- **Estado:** `[Implementado — Fase 6 | Unificado Dark Glassmorphism — Fase 10]`
 - **Rutas:** `/matches` y `/chat/[matchId]`
 - **Módulos fuente:** `src/features/matches/`, `src/features/chat/` + `src/domain/match/` + `src/app/(main)/{matches/page.tsx,chat/[matchId]/page.tsx}`
 
@@ -37,7 +37,8 @@
 ## 3. Arquitectura Implementada (`matches` & `chat`)
 
 - **`src/features/matches/`:** `useMatchesList` (`useSession`, filtrado defensivo `canOpenMatchChat`, ordenamiento por fecha descendente), `MatchListCard` (`Avatar`, `Badge` verificado/compatibilidad/residencia, unread pill, highlights y link `/chat/[matchId]`), `MatchesWorkspace` (estados `loading`, `error` con reintento, `empty` hacia `/discover` y lista de matches).
-- **`src/features/chat/`:** `useMatchChat` (fetch seguro `getMessages`, defensa adicional `canOpenMatchChat`, mensajes optimistas y retry, icebreakers y flujo `confirmUnmatch`), `ChatLockedState`, `ChatHeader`, `IcebreakerBar`, `ChatMessageList`, `ChatComposer`, `PeerProfileModal`, `UnmatchConfirmModal`, `ChatWorkspace`, `chat-formatters.ts`.
+- **Matches (`/matches`):** tarjetas `.glass-panel` con hover luminoso, icono de estado vacío en contenedor glass, píldora de no leídos e enlaces `Explore Discover` / `Open Chat` con alineación horizontal de iconos (`whitespace-nowrap [&>svg]:shrink-0`).
+- **`src/features/chat/`:** `useMatchChat` (fetch seguro `getMessages`, defensa adicional `canOpenMatchChat`, mensajes optimistas y retry, icebreakers y flujo `confirmUnmatch`), `ChatLockedState` (icono candado glass y CTAs alineados), `ChatHeader` (divisor superior `border-white/10` y enlace `Back to Matches` alineado), `IcebreakerBar` (panel `.glass-surface` y botones glass interactivos), `ChatMessageList` (burbujas de mensaje diferenciadas glass/azul Etown), `ChatComposer`, `PeerProfileModal` (con `<Avatar>` y 4 tarjetas `.glass-surface`), `UnmatchConfirmModal`, `ChatWorkspace`, `chat-formatters.ts`.
 
 ---
 

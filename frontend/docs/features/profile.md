@@ -1,6 +1,6 @@
 # Feature: Perfil Propio y Preferencias (`profile`)
 
-- **Estado:** `[Implementado — Fase 7]`
+- **Estado:** `[Implementado — Fase 7 | Unificado Dark Glassmorphism, Photo Preview y Slider — Fase 10]`
 - **Ruta:** `/profile` (`src/app/(main)/profile/page.tsx`)
 - **Módulo fuente:** `src/features/profile/` + `src/domain/student/` + `src/domain/residence/` + `src/domain/compatibility/`
 
@@ -16,8 +16,8 @@ Permitir al estudiante revisar cómo ven los demás su tarjeta verificada `@etow
 
 - `ProfileWorkspace`: orquestador cliente envuelto en `ProtectedShell` (`<AppShell>`), con skeleton de carga y layout responsivo de 12 columnas (editor + vista previa sticky + pausa).
 - `ProfileHeader`: avatar, nombre, año académico, carrera, badge `Verified @etown.edu`, badge condicional `Paused in Discover` y botón `Log out`.
-- `ProfilePreviewCard`: tarjeta viva `Discover Profile Preview` sincronizada con el borrador actual (`Draft`) mostrando cómo aparecerá el estudiante en Discover (dormitorio #1, opciones #2/#3, bio, chips de 4 hábitos y pesos normalizados).
-- `ProfileHabitsForm` + `ProfileResidenceWeights`: formulario validado con Zod (`profileDraftSchema`) con campo `Verified @etown.edu email` en modo `readOnly`, edición de bio/identidad/hábitos, selector de hasta 3 residencias reales de Elizabethtown College (`toggleProfileResidence`), presets y sliders de pesos con `%` normalizado en tiempo real.
+- `ProfilePreviewCard`: tarjeta fotográfica Dark Glassmorphism (`Discover Profile Preview`) alineada con `CandidateCard` (cabecera con foto hero 4:3 validada con `isRenderableImageSrc` y respaldo por iniciales, overlay de identidad, badge `Verified @etown.edu`, 4 mini-cards `.glass-surface` de hábitos y residencia, política de invitados, residencias secundarias, bio y pesos normalizados).
+- `ProfileHabitsForm` + `ProfileResidenceWeights`: formulario glass validado con Zod (`profileDraftSchema`), correo `@etown.edu` solo lectura (`bg-white/[0.03]`), selector de hasta 3 residencias Etown con estado activo luminoso, presets de prioridad con estado activo resaltado y 4 controles `<Slider>` de `@/shared/ui` con pista accesible `aria-describedby`.
 - `ProfilePauseCard`: switch accesible (`role="switch"`, `aria-checked`) **"Pause my profile (I found a roommate)"** con banner informativo y anuncio `role="status"`.
 - `useProfileEditor`: sincroniza borrador contra `useSession()` sin `setState` síncrono en `useEffect`, persiste cambios con `updateStudent()`, alterna `isPaused` preservando matches existentes y redirige a `/login` tras `logout()`.
 

@@ -51,11 +51,12 @@ Todos los tokens se definen CSS-first en `src/app/globals.css` dentro de `@theme
 
 ---
 
-## 4. Primitivas UI Compartidas (`src/shared/ui/`)
+## 4. Primitivas UI Compartidas y Unificación Visual (`src/shared/ui/`)
 
-- `Button`: renderiza icono y texto como hijos directos del botón `inline-flex items-center justify-center gap-2 whitespace-nowrap [&>svg]:shrink-0` (evita apilamiento vertical provocado por `svg { display: block }`). Variantes: `primary | secondary | ghost | danger | match`, tamaños `sm | md | lg`.
-- `Slider`: control `role="slider"` accesible con label vinculada, píldora de valor (`valueDisplay`), barra de progreso degradada sobre track glass, `hint` enlazado vía `aria-describedby` y thumb luminoso `.jay-slider`.
-- `Card`, `Badge`, `Avatar`, `Input`, `Select`, `ProgressBar`, `EmptyState`, `Skeleton`, `Modal`: estilizados en Dark Glassmorphism AA-safe con restauración de foco en `Modal` y cierre por `Escape`.
+- `Button`: renderiza icono y texto como hijos directos del botón `inline-flex items-center justify-center gap-2 whitespace-nowrap [&>svg]:shrink-0` (evita apilamiento vertical provocado por `svg { display: block }`). Los `<Link>` estilizados como botón o navegación con iconos aplican igualmente `whitespace-nowrap [&>svg]:shrink-0`. Variantes: `primary | secondary | ghost | danger | match`, tamaños `sm | md | lg`.
+- `Slider`: control `role="slider"` Dark Glassmorphism con label vinculada, píldora de valor (`valueDisplay`), barra de progreso degradada sobre track glass, `hint` enlazado vía `aria-describedby` y thumb luminoso `.jay-slider`, adoptado de forma uniforme tanto en Onboarding (`StepWeights`) como en Perfil (`ProfileResidenceWeights`).
+- `Avatar`: valida rutas seguras mediante `isRenderableImageSrc` (rutas locales `/` y URLs `http:`/`https:`) antes de renderizar `next/image` con `object-cover object-top` y respaldo automático por iniciales cuando la URL está incompleta o ausente.
+- `Card`, `Badge`, `Input`, `Select`, `ProgressBar`, `EmptyState`, `Skeleton`, `Modal`: unificados en Dark Glassmorphism AA-safe (`.glass-panel` / `.glass-surface`, divisores `border-white/10` y foco `outline-jay-sky`) en todas las rutas (`/`, `/login`, `/onboarding`, `/discover`, `/matches`, `/chat/[matchId]` y `/profile`).
 
 ---
 

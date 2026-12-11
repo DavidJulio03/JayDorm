@@ -15,7 +15,9 @@ export function OnboardingScreen() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Badge variant="verified" />
             {student?.email ? (
-              <span className="text-ink-muted text-xs font-medium">{student.email}</span>
+              <span className="glass-surface text-ink-muted rounded-full px-3 py-1 text-xs font-medium">
+                {student.email}
+              </span>
             ) : null}
           </div>
           <h1 className="font-display text-etown-navy text-3xl font-extrabold tracking-tight">

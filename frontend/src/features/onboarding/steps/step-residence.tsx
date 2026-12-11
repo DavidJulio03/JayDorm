@@ -54,10 +54,10 @@ export function StepResidence({ draft, errors, onChange }: StepResidenceProps) {
               disabled={isDisabled}
               onClick={() => handleToggle(residence.id)}
               className={cn(
-                'focus-visible:outline-etown-blue flex flex-col items-start gap-1.5 rounded-xl border p-3.5 text-left transition-colors focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-50',
+                'focus-visible:outline-jay-sky flex flex-col items-start gap-1.5 rounded-2xl border p-4 text-left transition-all focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-50',
                 isSelected
-                  ? 'border-jay-sky/50 bg-etown-blue/20'
-                  : 'border-white/12 bg-white/[0.04] hover:bg-white/[0.08]',
+                  ? 'border-jay-sky/55 bg-etown-blue/20 shadow-[0_0_20px_rgba(29,94,214,0.18)]'
+                  : 'border-white/10 bg-white/[0.04] hover:border-white/20 hover:bg-white/[0.08]',
               )}
             >
               <span className="flex w-full items-center justify-between gap-2">

@@ -93,7 +93,7 @@ export function EtownLoginForm({ onAuthenticated }: EtownLoginFormProps) {
             transition={otpTransition.transition}
             className="space-y-4"
           >
-            <div className="border-jay-sky/40 bg-jay-sky/10 flex items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm">
+            <div className="glass-surface border-jay-sky/35 bg-jay-sky/10 flex items-center gap-3 rounded-2xl px-4 py-3 text-sm">
               <MailCheck className="text-jay-sky h-4 w-4 shrink-0" aria-hidden="true" />
               <div className="min-w-0">
                 <p className="text-ink-muted text-xs">Sending verification to</p>
@@ -105,7 +105,7 @@ export function EtownLoginForm({ onAuthenticated }: EtownLoginFormProps) {
               <p
                 role="status"
                 aria-live="polite"
-                className="border-match-high/40 bg-match-high/15 text-etown-navy rounded-lg border px-3 py-2 text-xs font-medium"
+                className="border-match-high/40 bg-match-high/15 text-etown-navy rounded-xl border px-3.5 py-2.5 text-xs font-medium"
               >
                 {statusNotice}
               </p>

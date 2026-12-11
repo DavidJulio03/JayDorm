@@ -124,7 +124,7 @@ export function OnboardingWizard({ onCompleted }: OnboardingWizardProps) {
           </p>
         ) : null}
 
-        <div className="border-etown-gray/50 flex flex-wrap items-center justify-between gap-3 border-t pt-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
           <Button
             type="button"
             variant="secondary"
@@ -142,7 +142,7 @@ export function OnboardingWizard({ onCompleted }: OnboardingWizardProps) {
             </Button>
           ) : (
             <Button type="submit" size="lg">
-              <span>Continue</span>
+              Continue
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           )}

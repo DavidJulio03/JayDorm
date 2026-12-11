@@ -53,11 +53,11 @@ export function ChatComposer({
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? errorId : undefined}
             className={cn(
-              'text-etown-navy placeholder:text-ink-muted focus-visible:outline-jay-sky min-h-11 w-full resize-none rounded-xl border bg-white/[0.05] px-3.5 py-2.5 text-sm shadow-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2',
+              'text-etown-navy placeholder:text-ink-muted focus-visible:outline-jay-sky min-h-11 w-full resize-none rounded-2xl border bg-white/[0.05] px-3.5 py-2.5 text-sm shadow-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2',
               error ? 'border-etown-red' : 'border-white/14',
             )}
           />
-          <Button type="submit" variant="primary" size="md" className="shrink-0">
+          <Button type="submit" variant="primary" size="md" className="h-11 shrink-0">
             <SendHorizontal className="h-4 w-4" aria-hidden="true" />
             Send
           </Button>

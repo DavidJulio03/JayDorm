@@ -53,10 +53,10 @@ export function StepCleanliness({ draft, onChange }: StepCleanlinessProps) {
             <label
               key={item.level}
               className={cn(
-                'flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition-colors',
+                'flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-all',
                 selected
-                  ? 'border-jay-sky/50 bg-etown-blue/20'
-                  : 'border-white/12 bg-white/[0.04] hover:bg-white/[0.08]',
+                  ? 'border-jay-sky/55 bg-etown-blue/20 shadow-[0_0_20px_rgba(29,94,214,0.18)]'
+                  : 'border-white/10 bg-white/[0.04] hover:border-white/20 hover:bg-white/[0.08]',
               )}
             >
               <input
@@ -65,7 +65,7 @@ export function StepCleanliness({ draft, onChange }: StepCleanlinessProps) {
                 value={item.level}
                 checked={selected}
                 onChange={() => onChange((prev) => ({ ...prev, cleanliness: item.level }))}
-                className="accent-etown-blue mt-1 h-4 w-4 shrink-0"
+                className="accent-jay-sky mt-1 h-4 w-4 shrink-0"
               />
               <span className="space-y-0.5">
                 <span className="text-etown-navy block text-sm font-semibold">{item.label}</span>

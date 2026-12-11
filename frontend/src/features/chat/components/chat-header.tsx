@@ -16,10 +16,10 @@ export function ChatHeader({ match, onOpenProfile, onOpenUnmatch }: ChatHeaderPr
 
   return (
     <Card className="space-y-4 p-4 sm:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
         <Link
           href="/matches"
-          className="text-jay-sky hover:text-etown-navy focus-visible:outline-jay-sky inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-semibold focus-visible:outline-2"
+          className="text-jay-sky hover:text-etown-navy focus-visible:outline-jay-sky -ml-2 inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-semibold whitespace-nowrap focus-visible:outline-2 [&>svg]:shrink-0"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to Matches

@@ -16,6 +16,25 @@ const SIZE_MAP: Record<AvatarSize, { px: number; classes: string }> = {
   lg: { px: 64, classes: 'h-16 w-16 text-lg' },
 };
 
+export function isRenderableImageSrc(src?: string): src is string {
+  if (!src) {
+    return false;
+  }
+  const trimmed = src.trim();
+  if (!trimmed) {
+    return false;
+  }
+  if (trimmed.startsWith('/')) {
+    return true;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) {
@@ -28,17 +47,18 @@ function getInitials(name: string): string {
 
 export function Avatar({ name, src, size = 'md', className }: AvatarProps) {
   const dimension = SIZE_MAP[size];
+  const safeSrc = isRenderableImageSrc(src) ? src.trim() : null;
 
-  if (src) {
+  if (safeSrc) {
     return (
       <Image
-        src={src}
+        src={safeSrc}
         alt={name}
         width={dimension.px}
         height={dimension.px}
         unoptimized
         className={cn(
-          'shrink-0 rounded-full border border-white/20 object-cover',
+          'shrink-0 rounded-full border border-white/20 object-cover object-top',
           dimension.classes,
           className,
         )}

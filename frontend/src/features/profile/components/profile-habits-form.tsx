@@ -48,7 +48,7 @@ export function ProfileHabitsForm({
   }
 
   return (
-    <Card className="border-etown-gray/80 bg-surface shadow-sm">
+    <Card>
       <form onSubmit={handleSubmit} noValidate className="space-y-6">
         <div className="space-y-4">
           <div>
@@ -66,7 +66,7 @@ export function ProfileHabitsForm({
             value={studentEmail}
             readOnly
             hint="Locked to your verified Elizabethtown College institutional account."
-            className="bg-canvas text-etown-navy cursor-not-allowed font-medium"
+            className="text-etown-navy cursor-not-allowed border-white/10 bg-white/[0.03] font-medium"
           />
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -116,7 +116,7 @@ export function ProfileHabitsForm({
                 onChange((prev) => ({ ...prev, bio }));
               }}
               className={cn(
-                'text-etown-navy placeholder:text-ink-muted focus-visible:outline-jay-sky w-full rounded-xl border bg-white/[0.05] px-3.5 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-1',
+                'text-etown-navy placeholder:text-ink-muted focus-visible:outline-jay-sky w-full rounded-2xl border bg-white/[0.05] px-3.5 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-1',
                 errors.bio ? 'border-etown-red' : 'border-white/14',
               )}
             />
@@ -192,7 +192,7 @@ export function ProfileHabitsForm({
 
           <label
             htmlFor={lightCheckboxId}
-            className="border-etown-gray/60 bg-canvas flex cursor-pointer items-center gap-3 rounded-xl border p-3.5"
+            className="glass-surface flex cursor-pointer items-center gap-3 rounded-2xl p-3.5 transition-colors hover:border-white/20"
           >
             <input
               id={lightCheckboxId}
@@ -202,7 +202,7 @@ export function ProfileHabitsForm({
                 const checked = event.target.checked;
                 onChange((prev) => ({ ...prev, lightAndAlarmSensitive: checked }));
               }}
-              className="accent-etown-blue h-4 w-4 rounded"
+              className="accent-jay-sky h-4 w-4 rounded"
             />
             <span className="text-etown-navy text-sm font-medium">
               Sensitive to lights or alarms when sleeping

@@ -16,6 +16,21 @@
 
 ---
 
+## [2026-12-10] Fase 10 — Unificación Dark Glassmorphism y Adopción de `Slider` en toda la App (TDD)
+
+- **Resumen:** Se completó la Ronda 2 de rediseño unificando la estética Dark Glassmorphism (`.glass-panel`, `.glass-surface`, `outline-jay-sky`, `accent-jay-sky` y divisores `border-white/10`) en Landing, Auth, Onboarding, Matches, Chat y Profile. Se reemplazaron los últimos `<input type="range">` nativos por el nuevo componente accesible `<Slider>` en Onboarding (`StepWeights`) y Perfil (`ProfileResidenceWeights`), se rediseñó `ProfilePreviewCard` con estética fotográfica minimalista alineada con Discover, se blindó `Avatar` con `isRenderableImageSrc` para evitar errores al escribir URLs parciales, se corrigió el thumb del switch de pausa (`bg-white`) y se unificó la alineación horizontal de iconos en botones y enlaces CTA.
+- **Archivos actualizados:**
+  - `src/shared/ui/{avatar,index}.tsx`
+  - `src/app/page.tsx`
+  - `src/features/auth/components/{login-screen,etown-login-form}.tsx`
+  - `src/features/onboarding/{components/onboarding-screen.tsx,components/onboarding-wizard.tsx,steps/*.tsx}`
+  - `src/features/matches/components/{matches-workspace,match-list-card}.tsx`
+  - `src/features/chat/components/{chat-header,chat-locked-state,icebreaker-bar,chat-message-list,chat-composer,peer-profile-modal}.tsx`
+  - `src/features/profile/components/{profile-header,profile-pause-card,profile-habits-form,profile-residence-weights,profile-preview-card}.tsx`
+  - `tests/integration/{onboarding,profile}.flow.test.tsx`
+  - `docs/{DESIGN_SYSTEM,FILE_CATALOG,README,CHANGELOG}.md`, `docs/features/{auth,onboarding,matches-chat,profile}.md`
+- **Verificación:** `pnpm format`, `pnpm test` (ESLint `--max-warnings=0`, Prettier `--check .`, `tsc --noEmit`, Vitest con `axe-core` y guardias arquitectónicos), `pnpm build` y `pnpm test:e2e`.
+
 ## [2026-12-10] Fase 9 — Rediseño Minimalista de Discover y Retratos Locales (TDD)
 
 - **Resumen:** Se rediseñó `/discover` bajo TDD estricto para eliminar la saturación visual al buscar roommate: la tarjeta principal centra la fotografía universitaria local (`public/avatars/*.png`), nombre, `% Match`, badge `@etown.edu` y 4 mini-cards glass con punto semántico (`Sleep`, `Cleanliness`, `Noise`, `Residence`). El panel lateral permanente fue eliminado trasladando el desglose detallado de 4 dimensiones (`CompatibilityBreakdownPanel`) y biografía dentro del modal `Details`, y los filtros quedaron ocultos de forma colapsable detrás del botón `Filters`.

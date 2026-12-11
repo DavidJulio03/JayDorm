@@ -132,7 +132,11 @@ describe('6-step Onboarding wizard (user & a11y POV)', () => {
 
     // 4. Step 6: Compatibility weights & finish
     expect(await screen.findByText(/step 6 of 6/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/sleep schedule priority/i)).toBeInTheDocument();
+    const sleepSlider = screen.getByRole('slider', { name: /sleep schedule priority/i });
+    expect(sleepSlider).toHaveAttribute('aria-describedby');
+    await user.click(screen.getByRole('button', { name: /sleep & quiet first/i }));
+    expect(sleepSlider).toHaveValue('45');
+    expect(screen.getByText('45%')).toBeInTheDocument();
     await expectNoA11yViolations(container);
 
     await user.click(screen.getByRole('button', { name: /finish & find roommates/i }));

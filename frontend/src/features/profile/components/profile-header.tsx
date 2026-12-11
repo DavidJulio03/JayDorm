@@ -20,7 +20,7 @@ export function ProfileHeader({
   const yearLabel = ACADEMIC_YEAR_LABELS[student.academicYear];
 
   return (
-    <Card className="border-etown-gray/80 bg-surface space-y-3 shadow-xs">
+    <Card className="space-y-3">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-4">
           <Avatar name={displayName} src={student.avatarUrl} size="lg" />

@@ -55,8 +55,8 @@ export function ChatMessageList({
                   className={cn(
                     'max-w-md rounded-2xl px-4 py-2.5 text-sm shadow-xs',
                     isOwn
-                      ? 'bg-etown-blue border border-white/15 text-white'
-                      : 'text-ink border border-white/12 bg-white/[0.06]',
+                      ? 'bg-etown-blue rounded-br-md border border-white/15 text-white shadow-[0_6px_18px_rgba(29,94,214,0.28)]'
+                      : 'glass-surface text-ink rounded-bl-md',
                   )}
                 >
                   <p className="whitespace-pre-wrap">{message.body}</p>

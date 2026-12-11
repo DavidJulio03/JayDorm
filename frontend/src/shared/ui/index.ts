@@ -1,4 +1,4 @@
-export { Avatar } from './avatar';
+export { Avatar, isRenderableImageSrc } from './avatar';
 export type { AvatarProps, AvatarSize } from './avatar';
 export { Badge } from './badge';
 export type { BadgeProps } from './badge';
