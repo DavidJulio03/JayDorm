@@ -59,7 +59,7 @@ export function MatchListCard({ match }: MatchListCardProps) {
               {highlights.map((highlight) => (
                 <li
                   key={highlight}
-                  className="border-etown-gray/70 bg-canvas text-etown-navy rounded-full border px-2.5 py-0.5 text-xs font-medium"
+                  className="glass-surface text-etown-navy rounded-full px-2.5 py-0.5 text-xs font-medium"
                 >
                   {highlight}
                 </li>
@@ -76,7 +76,7 @@ export function MatchListCard({ match }: MatchListCardProps) {
       <Link
         href={`/chat/${match.matchId}`}
         aria-label={`Open chat with ${peer.fullName}`}
-        className="bg-etown-blue hover:bg-etown-navy focus-visible:outline-etown-blue inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-white shadow-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="bg-etown-blue hover:bg-etown-blue-hover focus-visible:outline-jay-sky inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/15 px-4 text-sm font-semibold text-white shadow-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         <MessageSquare className="h-4 w-4" aria-hidden="true" />
         Open Chat

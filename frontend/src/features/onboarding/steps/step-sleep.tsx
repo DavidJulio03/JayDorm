@@ -42,8 +42,8 @@ export function StepSleep({ draft, onChange }: StepSleepProps) {
                 className={cn(
                   'flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition-colors',
                   selected
-                    ? 'border-etown-blue bg-etown-blue/8'
-                    : 'border-etown-gray/70 bg-surface hover:bg-canvas',
+                    ? 'border-jay-sky/50 bg-etown-blue/20'
+                    : 'border-white/12 bg-white/[0.04] hover:bg-white/[0.08]',
                 )}
               >
                 <input
@@ -68,7 +68,7 @@ export function StepSleep({ draft, onChange }: StepSleepProps) {
         </div>
       </fieldset>
 
-      <label className="border-etown-gray/70 bg-canvas flex cursor-pointer items-start gap-3 rounded-xl border p-3.5">
+      <label className="glass-surface flex cursor-pointer items-start gap-3 rounded-xl p-3.5">
         <input
           type="checkbox"
           checked={draft.lightAndAlarmSensitive}

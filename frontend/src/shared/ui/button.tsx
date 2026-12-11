@@ -12,17 +12,21 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'bg-etown-blue text-white hover:bg-etown-navy shadow-xs',
-  secondary: 'border border-etown-gray bg-surface text-etown-navy hover:bg-canvas',
-  ghost: 'bg-transparent text-etown-navy hover:bg-etown-blue/10',
-  danger: 'bg-etown-red text-white hover:opacity-90 shadow-xs',
-  match: 'bg-match-high text-white hover:opacity-95 shadow-xs',
+  primary:
+    'bg-etown-blue text-white border border-white/15 hover:bg-etown-blue-hover shadow-[0_8px_24px_rgba(29,94,214,0.34)]',
+  secondary:
+    'border border-white/15 bg-white/[0.06] text-etown-navy backdrop-blur-md hover:border-white/25 hover:bg-white/[0.11]',
+  ghost: 'bg-transparent text-ink hover:bg-white/[0.08] hover:text-etown-navy',
+  danger:
+    'bg-danger-solid text-white border border-white/15 hover:bg-red-700 shadow-[0_8px_24px_rgba(220,38,38,0.28)]',
+  match:
+    'bg-match-solid text-white border border-emerald-300/20 hover:bg-emerald-800 shadow-[0_8px_24px_rgba(4,120,87,0.34)]',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'h-9 px-3 text-sm rounded-lg',
+  sm: 'h-9 px-3.5 text-sm rounded-xl',
   md: 'h-11 px-5 text-sm rounded-xl',
-  lg: 'h-12 px-6 text-base rounded-xl',
+  lg: 'h-12 px-6 text-base rounded-2xl',
 };
 
 export function Button({
@@ -43,7 +47,7 @@ export function Button({
       disabled={isDisabled}
       aria-busy={isLoading ? true : undefined}
       className={cn(
-        'focus-visible:outline-etown-blue inline-flex items-center justify-center gap-2 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-55',
+        'focus-visible:outline-jay-sky inline-flex cursor-pointer items-center justify-center gap-2 font-semibold whitespace-nowrap transition-all focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-55 [&>svg]:shrink-0',
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],
         className,
@@ -51,7 +55,7 @@ export function Button({
       {...props}
     >
       {isLoading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
-      <span>{children}</span>
+      {children}
     </button>
   );
 }

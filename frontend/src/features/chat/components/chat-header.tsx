@@ -19,7 +19,7 @@ export function ChatHeader({ match, onOpenProfile, onOpenUnmatch }: ChatHeaderPr
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
           href="/matches"
-          className="text-etown-blue hover:text-etown-navy focus-visible:outline-etown-blue inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-semibold focus-visible:outline-2"
+          className="text-jay-sky hover:text-etown-navy focus-visible:outline-jay-sky inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-semibold focus-visible:outline-2"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to Matches

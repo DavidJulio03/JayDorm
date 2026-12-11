@@ -36,7 +36,7 @@ export function PeerProfileModal({ match, isOpen, onClose }: PeerProfileModalPro
           <ol className="mt-2 space-y-1 text-sm">
             {residences.map((residenceName, index) => (
               <li key={residenceName} className="text-ink">
-                <span className="text-etown-blue font-semibold">#{index + 1}</span> {residenceName}
+                <span className="text-jay-sky font-semibold">#{index + 1}</span> {residenceName}
               </li>
             ))}
           </ol>

@@ -25,11 +25,11 @@ export function SidebarNav({
   const pathname = usePathname();
 
   return (
-    <aside className="border-etown-gray/60 bg-surface hidden md:fixed md:inset-y-0 md:left-0 md:z-30 md:flex md:w-60 md:flex-col md:border-r">
-      <div className="border-etown-gray/50 space-y-2 border-b px-5 py-5">
+    <aside className="bg-surface/75 hidden border-r border-white/[0.09] backdrop-blur-2xl md:fixed md:inset-y-0 md:left-0 md:z-30 md:flex md:w-64 md:flex-col">
+      <div className="space-y-2.5 border-b border-white/[0.08] px-5 py-5">
         <Link
           href="/discover"
-          className="font-display text-etown-navy focus-visible:outline-etown-blue inline-flex items-center gap-2 text-xl font-extrabold tracking-tight focus-visible:outline-2"
+          className="font-display text-etown-navy focus-visible:outline-jay-sky inline-flex items-center gap-2 text-xl font-extrabold tracking-tight focus-visible:outline-2"
         >
           <span>JayDorm</span>
         </Link>
@@ -50,10 +50,10 @@ export function SidebarNav({
               href={item.href}
               aria-current={active ? 'page' : undefined}
               className={cn(
-                'focus-visible:outline-etown-blue flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2',
+                'focus-visible:outline-jay-sky flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2',
                 active
-                  ? 'bg-etown-blue text-white shadow-xs'
-                  : 'text-etown-navy hover:bg-canvas hover:text-etown-blue',
+                  ? 'bg-etown-blue border border-white/15 text-white shadow-[0_6px_18px_rgba(29,94,214,0.32)]'
+                  : 'text-ink hover:text-etown-navy border border-transparent hover:bg-white/[0.07]',
               )}
             >
               <span className="flex items-center gap-3">
@@ -65,7 +65,7 @@ export function SidebarNav({
                   aria-label={`${unreadMatchesCount} unread chats`}
                   className={cn(
                     'rounded-full px-2 py-0.5 text-xs font-bold',
-                    active ? 'bg-surface text-etown-blue' : 'bg-etown-blue text-white',
+                    active ? 'text-etown-blue bg-white' : 'bg-etown-blue text-white',
                   )}
                 >
                   {unreadMatchesCount}
@@ -76,7 +76,7 @@ export function SidebarNav({
         })}
       </nav>
 
-      <div className="border-etown-gray/50 space-y-3 border-t p-4">
+      <div className="space-y-3 border-t border-white/[0.08] p-4">
         <div className="flex items-center gap-3">
           <Avatar name={studentName || studentEmail} src={avatarUrl} size="sm" />
           <div className="min-w-0">
@@ -92,7 +92,7 @@ export function SidebarNav({
             variant="ghost"
             size="sm"
             onClick={onLogout}
-            className="text-ink-muted hover:text-etown-red w-full justify-start"
+            className="text-ink hover:text-etown-red w-full justify-start"
           >
             <LogOut className="h-4 w-4" aria-hidden="true" />
             Log out

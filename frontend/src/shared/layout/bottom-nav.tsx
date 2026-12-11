@@ -15,9 +15,9 @@ export function BottomNav({ unreadMatchesCount = 0 }: BottomNavProps) {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="border-etown-gray/70 bg-surface/95 fixed inset-x-0 bottom-0 z-30 border-t backdrop-blur-xs md:hidden"
+      className="bg-surface/85 fixed inset-x-3 bottom-3 z-30 mx-auto max-w-md rounded-2xl border border-white/[0.14] px-2 py-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.65)] backdrop-blur-2xl md:hidden"
     >
-      <div className="mx-auto grid max-w-md grid-cols-4 gap-1 px-2 py-1.5">
+      <div className="grid grid-cols-4 gap-1">
         {MAIN_NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active = isNavItemActive(pathname, item.key);
@@ -29,10 +29,10 @@ export function BottomNav({ unreadMatchesCount = 0 }: BottomNavProps) {
               href={item.href}
               aria-current={active ? 'page' : undefined}
               className={cn(
-                'focus-visible:outline-etown-blue relative flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-xs font-semibold transition-colors focus-visible:outline-2',
+                'focus-visible:outline-jay-sky relative flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-xs font-semibold transition-all focus-visible:outline-2',
                 active
-                  ? 'text-etown-blue bg-etown-blue/10'
-                  : 'text-ink-muted hover:text-etown-navy',
+                  ? 'border-jay-sky/30 bg-etown-blue/25 text-jay-sky border'
+                  : 'text-ink-muted hover:text-etown-navy border border-transparent hover:bg-white/[0.06]',
               )}
             >
               <Icon className="h-4 w-4" aria-hidden="true" />

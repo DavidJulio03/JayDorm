@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
-import { Button, Input, Modal, Select } from '@/shared/ui';
+import { describe, expect, it, vi } from 'vitest';
+import { Button, Input, Modal, Select, Slider } from '@/shared/ui';
 import { expectNoA11yViolations } from '../setup/a11y';
 
 function ModalHarness() {
@@ -115,5 +115,40 @@ describe('shared/ui forms and Modal accessibility', () => {
     await user.click(trigger);
     await user.click(screen.getByTestId('modal-backdrop'));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('renders accessible Slider with value badge, hint association, and updates on change', async () => {
+    const onValueChange = vi.fn();
+
+    function SliderHarness() {
+      const [val, setVal] = useState(35);
+      return (
+        <Slider
+          label="Sleep schedule priority"
+          min={0}
+          max={100}
+          step={5}
+          value={val}
+          valueDisplay={`${val}%`}
+          hint="Balances early-bird and night-owl compatibility."
+          onValueChange={(next) => {
+            setVal(next);
+            onValueChange(next);
+          }}
+        />
+      );
+    }
+
+    const { container } = render(<SliderHarness />);
+    const slider = screen.getByRole('slider', { name: /sleep schedule priority/i });
+    const hint = screen.getByText(/balances early-bird and night-owl/i);
+
+    expect(slider).toHaveAttribute('aria-describedby', expect.stringContaining(hint.id));
+    expect(screen.getByText('35%')).toBeInTheDocument();
+    await expectNoA11yViolations(container);
+
+    fireEvent.change(slider, { target: { value: '60' } });
+    expect(onValueChange).toHaveBeenCalledWith(60);
+    expect(screen.getByText('60%')).toBeInTheDocument();
   });
 });

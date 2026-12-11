@@ -92,7 +92,7 @@ export function StepWeights({ draft, errors, onChange }: StepWeightsProps) {
                 <label htmlFor={sliderId} className="text-etown-navy text-sm font-semibold">
                   {field.label}
                 </label>
-                <span className="font-display text-etown-blue text-sm font-bold">
+                <span className="font-display text-jay-sky text-sm font-bold">
                   {normalizedPercent}%
                 </span>
               </div>

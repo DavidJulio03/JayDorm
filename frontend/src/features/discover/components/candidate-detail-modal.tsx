@@ -55,7 +55,7 @@ export function CandidateDetailModal({
 
           <div className="border-etown-gray/50 bg-canvas rounded-xl border p-3.5">
             <div className="flex items-center gap-1.5">
-              <Home className="text-etown-blue h-4 w-4" aria-hidden="true" />
+              <Home className="text-jay-sky h-4 w-4" aria-hidden="true" />
               <h3 className="text-etown-navy text-xs font-bold tracking-wide uppercase">
                 Preferred Elizabethtown Residences
               </h3>
@@ -99,7 +99,7 @@ export function CandidateDetailModal({
             </div>
           </dl>
 
-          <div className="border-t border-slate-100 pt-3">
+          <div className="border-t border-white/10 pt-3">
             <h3 className="text-ink-muted text-xs font-bold tracking-wide uppercase">
               Dimension Scores
             </h3>
@@ -116,7 +116,7 @@ export function CandidateDetailModal({
             </ul>
           </div>
 
-          <div className="flex flex-wrap justify-end gap-2 border-t border-slate-100 pt-3">
+          <div className="flex flex-wrap justify-end gap-2 border-t border-white/10 pt-3">
             <Button variant="secondary" size="sm" onClick={onPass} disabled={isSubmitting}>
               <X className="text-etown-red h-4 w-4" aria-hidden="true" />
               Pass

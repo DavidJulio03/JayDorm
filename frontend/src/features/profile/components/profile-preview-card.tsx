@@ -41,9 +41,9 @@ export function ProfilePreviewCard({ draft, emailVerified, isPaused }: ProfilePr
       aria-label="Discover profile preview"
       className="border-etown-gray/80 bg-surface space-y-4 shadow-sm"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
         <div className="flex items-center gap-1.5">
-          <Sparkles className="text-etown-blue h-4 w-4" aria-hidden="true" />
+          <Sparkles className="text-jay-sky h-4 w-4" aria-hidden="true" />
           <h2 className="font-display text-etown-navy text-sm font-bold tracking-wide uppercase">
             Discover Profile Preview
           </h2>
@@ -89,7 +89,7 @@ export function ProfilePreviewCard({ draft, emailVerified, isPaused }: ProfilePr
         ))}
       </div>
 
-      <div className="border-t border-slate-100 pt-3">
+      <div className="border-t border-white/10 pt-3">
         <p className="text-ink-muted text-xs font-semibold">Ranking priority weights</p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {WEIGHT_FIELDS.map((field) => (

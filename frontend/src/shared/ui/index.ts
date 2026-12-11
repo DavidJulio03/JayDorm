@@ -18,3 +18,5 @@ export { Select } from './select';
 export type { SelectOption, SelectProps } from './select';
 export { Skeleton } from './skeleton';
 export type { SkeletonProps } from './skeleton';
+export { Slider } from './slider';
+export type { SliderProps } from './slider';

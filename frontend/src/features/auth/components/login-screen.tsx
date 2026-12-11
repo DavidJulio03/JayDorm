@@ -20,7 +20,7 @@ export function LoginScreen() {
         </div>
 
         <div className="mx-auto mb-6 max-w-md space-y-2 text-center">
-          <p className="text-etown-blue inline-flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase">
+          <p className="text-jay-sky inline-flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             Elizabethtown College Blue Jays
           </p>

@@ -16,6 +16,18 @@
 
 ---
 
+## [2026-12-10] Fase 8 — Fundaciones Dark Glassmorphism, Fix de `Button` y Nuevo `Slider` (TDD)
+
+- **Resumen:** Se aplicó el sistema Dark Glassmorphism calibrado a WCAG 2 AA sobre lienzo `#05070D` en `src/app/globals.css` y todas las primitivas `src/shared/ui/` y `src/shared/layout/` (incluyendo `SidebarNav` lateral y dock móvil flotante `BottomNav`). Se corrigió el bug de apilamiento vertical de iconos en `Button` eliminando el `<span>` intermedio no flex, se creó la primitiva accesible `Slider` bajo TDD y se actualizaron divisores/contrastes mínimos en features existentes.
+- **Archivos creados/actualizados:**
+  - `src/app/globals.css`, `src/app/page.tsx`
+  - `src/shared/ui/{avatar,badge,button,card,empty-state,index,input,modal,progress-bar,select,skeleton,slider}.tsx`
+  - `src/shared/layout/{app-shell,bottom-nav,sidebar-nav}.tsx`
+  - `src/features/{auth,chat,discover,matches,onboarding,profile}/components/*.tsx` (ajustes AA oscuro y divisores `border-white/10`)
+  - `tests/integration/{ui-primitives,ui-forms-and-modal}.test.tsx`
+  - `docs/{DESIGN_SYSTEM,FILE_CATALOG,README,CHANGELOG}.md`
+- **Verificación:** `pnpm format`, `pnpm test` (ESLint `--max-warnings=0`, Prettier `--check .`, `tsc --noEmit`, Vitest con `axe-core` y guardias arquitectónicos), `pnpm build` y `pnpm test:e2e`.
+
 ## [2026-12-10] Fase 7 — Feature Profile (`/profile`), Suite E2E Completa y Auditoría Final (TDD)
 
 - **Resumen:** Se completó la última fase del plan maestro de frontend implementando el módulo `src/features/profile/` y la ruta `/profile` bajo TDD desde el POV del usuario final, junto con los flujos E2E restantes en Playwright (`swipe-and-match.spec.ts` y `mutual-chat-gate.spec.ts`). El editor de perfil protege el correo `@etown.edu` en modo solo lectura, ofrece vista previa en tiempo real de la tarjeta Discover (`ProfilePreviewCard`), valida identidad/hábitos/pesos/residencias (máx. 3) con Zod recalculando de inmediato `/discover`, incluye el switch accesible **"Pause my profile (I found a roommate)"** preservando matches existentes y cierra sesión hacia `/login`.

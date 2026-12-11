@@ -40,7 +40,7 @@ export function MatchCelebrationModal({ match, onKeepExploring }: MatchCelebrati
           {match.sharedHighlights.length > 0 ? (
             <div className="border-etown-gray/50 bg-canvas rounded-xl border p-3.5">
               <div className="flex items-center gap-1.5">
-                <Sparkles className="text-etown-blue h-4 w-4" aria-hidden="true" />
+                <Sparkles className="text-jay-sky h-4 w-4" aria-hidden="true" />
                 <h3 className="text-etown-navy text-xs font-bold tracking-wide uppercase">
                   Shared Highlights
                 </h3>
@@ -56,7 +56,7 @@ export function MatchCelebrationModal({ match, onKeepExploring }: MatchCelebrati
           <div className="flex flex-col gap-2.5 pt-2 sm:flex-row">
             <Link
               href={`/chat/${match.matchId}`}
-              className="bg-match-high hover:bg-etown-navy focus-visible:outline-etown-blue inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white shadow-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="bg-match-solid focus-visible:outline-jay-sky inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-emerald-300/20 px-5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               <MessageSquare className="h-4 w-4" aria-hidden="true" />
               Send a Message

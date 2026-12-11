@@ -36,7 +36,7 @@ export function ChatComposer({
   }
 
   return (
-    <form onSubmit={handleFormSubmit} noValidate className="border-etown-gray/60 border-t pt-4">
+    <form onSubmit={handleFormSubmit} noValidate className="border-t border-white/10 pt-4">
       <div className="space-y-1.5">
         <label htmlFor={textareaId} className="sr-only">
           Message {peerName}
@@ -53,8 +53,8 @@ export function ChatComposer({
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? errorId : undefined}
             className={cn(
-              'bg-surface text-ink placeholder:text-ink-muted/70 focus-visible:outline-etown-blue min-h-11 w-full resize-none rounded-xl border px-3.5 py-2.5 text-sm shadow-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2',
-              error ? 'border-etown-red' : 'border-etown-gray',
+              'text-etown-navy placeholder:text-ink-muted focus-visible:outline-jay-sky min-h-11 w-full resize-none rounded-xl border bg-white/[0.05] px-3.5 py-2.5 text-sm shadow-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2',
+              error ? 'border-etown-red' : 'border-white/14',
             )}
           />
           <Button type="submit" variant="primary" size="md" className="shrink-0">

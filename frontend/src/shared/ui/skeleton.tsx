@@ -6,9 +6,6 @@ export interface SkeletonProps {
 
 export function Skeleton({ className }: SkeletonProps) {
   return (
-    <div
-      aria-hidden="true"
-      className={cn('bg-etown-gray/40 animate-pulse rounded-xl', className)}
-    />
+    <div aria-hidden="true" className={cn('animate-pulse rounded-xl bg-white/[0.08]', className)} />
   );
 }

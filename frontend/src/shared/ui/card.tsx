@@ -10,10 +10,7 @@ export function Card({ as = 'div', className, children, ...props }: CardProps) {
   const Component = as;
 
   return (
-    <Component
-      className={cn('border-etown-gray/60 bg-surface rounded-2xl border p-5 shadow-xs', className)}
-      {...props}
-    >
+    <Component className={cn('glass-panel rounded-3xl p-5 sm:p-6', className)} {...props}>
       {children}
     </Component>
   );

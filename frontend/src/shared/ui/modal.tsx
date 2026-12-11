@@ -47,7 +47,7 @@ export function Modal({ isOpen, onClose, title, children, className }: ModalProp
             data-testid="modal-backdrop"
             aria-hidden="true"
             onClick={onClose}
-            className="bg-etown-navy/50 fixed inset-0 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/75 backdrop-blur-md"
           />
           <motion.div
             role="dialog"
@@ -58,7 +58,7 @@ export function Modal({ isOpen, onClose, title, children, className }: ModalProp
             exit={MATCH_POP.exit}
             transition={MATCH_POP.transition}
             className={cn(
-              'border-etown-gray/60 bg-surface relative z-10 w-full max-w-lg rounded-2xl border p-6 shadow-xl',
+              'glass-panel bg-surface/95 relative z-10 max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-3xl p-6 shadow-2xl',
               className,
             )}
           >
@@ -70,7 +70,7 @@ export function Modal({ isOpen, onClose, title, children, className }: ModalProp
                 type="button"
                 onClick={onClose}
                 aria-label="Close dialog"
-                className="text-ink-muted hover:bg-canvas hover:text-etown-navy focus-visible:outline-etown-blue inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors focus-visible:outline-2"
+                className="text-ink-muted hover:text-etown-navy focus-visible:outline-jay-sky inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl transition-colors hover:bg-white/10 focus-visible:outline-2"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>

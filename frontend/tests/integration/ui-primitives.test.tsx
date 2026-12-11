@@ -49,6 +49,22 @@ describe('shared/ui primitives (user & a11y POV)', () => {
     expect(loadingBtn).toHaveAttribute('aria-busy', 'true');
   });
 
+  it('keeps Button icon and text horizontally aligned without a stacking wrapper', async () => {
+    const { container } = render(
+      <Button variant="secondary" size="sm">
+        <svg data-testid="btn-icon" aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" />
+        Log out
+      </Button>,
+    );
+
+    const button = screen.getByRole('button', { name: /log out/i });
+    const icon = screen.getByTestId('btn-icon');
+    expect(button).toHaveClass('inline-flex', 'items-center');
+    expect(icon.parentElement).toBe(button);
+
+    await expectNoA11yViolations(container);
+  });
+
   it('renders Badge variants including @etown.edu verification and compatibility tiers', async () => {
     const { container } = render(
       <div>

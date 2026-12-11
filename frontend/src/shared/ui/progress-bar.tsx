@@ -13,10 +13,10 @@ export function ProgressBar({ value, max, label, className }: ProgressBarProps) 
   const percent = Math.round((clampedValue / safeMax) * 100);
 
   return (
-    <div className={cn('space-y-1.5', className)}>
+    <div className={cn('space-y-2', className)}>
       <div className="text-etown-navy flex items-center justify-between text-xs font-semibold">
         <span>{label}</span>
-        <span>{percent}%</span>
+        <span className="text-jay-sky">{percent}%</span>
       </div>
       <div
         role="progressbar"
@@ -24,10 +24,10 @@ export function ProgressBar({ value, max, label, className }: ProgressBarProps) 
         aria-valuenow={clampedValue}
         aria-valuemin={0}
         aria-valuemax={safeMax}
-        className="bg-etown-gray/40 h-2.5 w-full overflow-hidden rounded-full"
+        className="h-2.5 w-full overflow-hidden rounded-full bg-white/10 ring-1 ring-white/10"
       >
         <div
-          className="bg-etown-blue h-full rounded-full transition-[width] duration-200"
+          className="from-etown-blue to-jay-sky h-full rounded-full bg-gradient-to-r transition-[width] duration-200"
           style={{ width: `${percent}%` }}
         />
       </div>

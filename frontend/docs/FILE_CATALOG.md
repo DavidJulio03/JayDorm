@@ -4,7 +4,7 @@
 
 ---
 
-## 1. Inventario Real Actual (Fase 7 — Completo)
+## 1. Inventario Real Actual (Fase 8 — Fundaciones Dark Glassmorphism)
 
 ### Raíz de `frontend/`, Gobernanza y Configuración
 
@@ -128,7 +128,7 @@
 | `src/domain/match/index.ts`                                          | API pública del dominio de match y chat                                                                  | Consumido por futuros módulos `matches` y `chat`                                               |
 | `src/shared/motion/presets.ts`                                       | `SPRING_CARD`, `SWIPE_THRESHOLDS`, `getSwipeDirection`, `MATCH_POP`, `getStepTransition`                 | Exportado por `src/shared/motion/index.ts`; usado por `src/shared/ui/modal.tsx`                |
 | `src/shared/motion/index.ts`                                         | API pública de `MotionProvider` y presets de Framer Motion                                               | Usado por `src/shared/ui/` y probado en `tests/unit/motion-presets.test.ts`                    |
-| `src/shared/ui/button.tsx`                                           | Botón accesible con 5 variantes, tamaños e indicador `isLoading`                                         | Exportado por `src/shared/ui/index.ts`; usado por `empty-state.tsx`                            |
+| `src/shared/ui/button.tsx`                                           | Botón accesible con 5 variantes glass/sólidas, alineación horizontal de iconos e indicador `isLoading`   | Exportado por `src/shared/ui/index.ts`; usado por `empty-state.tsx`                            |
 | `src/shared/ui/badge.tsx`                                            | Badges `@etown.edu`, `% Match` semántico (`high`/`mid`/`low`), residencia y neutral                      | Exportado por `src/shared/ui/index.ts`                                                         |
 | `src/shared/ui/card.tsx`                                             | Contenedor de superficie elevada con tag semántico configurable                                          | Exportado por `src/shared/ui/index.ts`                                                         |
 | `src/shared/ui/avatar.tsx`                                           | Avatar con `next/image` (`unoptimized`) y respaldo automático por iniciales                              | Exportado por `src/shared/ui/index.ts`                                                         |
@@ -137,7 +137,8 @@
 | `src/shared/ui/progress-bar.tsx`                                     | Barra de progreso accesible (`role="progressbar"`) para pasos del wizard                                 | Exportado por `src/shared/ui/index.ts`                                                         |
 | `src/shared/ui/empty-state.tsx`                                      | Estado vacío centrado con título, descripción y acción opcional                                          | Usa `src/shared/ui/button.tsx`; exportado por `src/shared/ui/index.ts`                         |
 | `src/shared/ui/skeleton.tsx`                                         | Marcador de carga decorativo (`aria-hidden="true"`)                                                      | Exportado por `src/shared/ui/index.ts`                                                         |
-| `src/shared/ui/modal.tsx`                                            | Diálogo animado accesible con cierre `Escape`/backdrop y restauración de foco                            | Usa `src/shared/motion/index.ts`; exportado por `src/shared/ui/index.ts`                       |
+| `src/shared/ui/slider.tsx`                                           | Control `role="slider"` Dark Glassmorphism con píldora `valueDisplay`, track degradado y `hint`          | Exportado por `src/shared/ui/index.ts`; probado en `ui-forms-and-modal.test.tsx`               |
+| `src/shared/ui/modal.tsx`                                            | Diálogo glass animado accesible con cierre `Escape`/backdrop y restauración de foco                      | Usa `src/shared/motion/index.ts`; exportado por `src/shared/ui/index.ts`                       |
 | `src/shared/ui/index.ts`                                             | API pública de primitivas del Design System                                                              | Probado en `tests/integration/ui-*.test.tsx`                                                   |
 
 ### Suite de Verificación y Arquitectura (`tests/`)

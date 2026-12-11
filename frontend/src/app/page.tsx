@@ -29,7 +29,7 @@ export default function HomePage() {
     <main className="mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-6 py-16">
       <div className="max-w-3xl space-y-6">
         <span className="border-jay-sky/40 bg-jay-sky/20 text-etown-navy inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold">
-          <ShieldCheck className="text-etown-blue h-4 w-4" aria-hidden="true" />
+          <ShieldCheck className="text-jay-sky h-4 w-4" aria-hidden="true" />
           Verified @etown.edu Students Only
         </span>
 
@@ -46,12 +46,12 @@ export default function HomePage() {
         <div className="flex flex-wrap items-center gap-4 pt-2">
           <Link
             href="/login"
-            className="bg-etown-blue hover:bg-etown-navy focus-visible:outline-etown-blue inline-flex items-center justify-center rounded-xl px-6 py-3.5 text-base font-semibold text-white shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="bg-etown-blue hover:bg-etown-blue-hover focus-visible:outline-jay-sky inline-flex items-center justify-center rounded-xl border border-white/15 px-6 py-3.5 text-base font-semibold text-white shadow-[0_8px_24px_rgba(29,94,214,0.34)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             Get Started
           </Link>
           <span className="text-etown-navy inline-flex items-center gap-2 text-sm font-medium">
-            <MessageSquareHeart className="text-etown-blue h-4 w-4" aria-hidden="true" />
+            <MessageSquareHeart className="text-jay-sky h-4 w-4" aria-hidden="true" />
             Mutual match required before messaging
           </span>
         </div>
@@ -61,12 +61,9 @@ export default function HomePage() {
         {COMPATIBILITY_PILLARS.map((pillar) => {
           const Icon = pillar.icon;
           return (
-            <article
-              key={pillar.title}
-              className="border-etown-gray/60 bg-surface rounded-2xl border p-5 shadow-xs"
-            >
+            <article key={pillar.title} className="glass-panel rounded-2xl p-5">
               <div className="flex items-center gap-3">
-                <span className="bg-etown-blue/10 text-etown-blue inline-flex h-10 w-10 items-center justify-center rounded-xl">
+                <span className="bg-etown-blue/20 text-jay-sky inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h2 className="font-display text-etown-navy text-lg font-bold">{pillar.title}</h2>

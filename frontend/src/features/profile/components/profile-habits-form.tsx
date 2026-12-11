@@ -116,8 +116,8 @@ export function ProfileHabitsForm({
                 onChange((prev) => ({ ...prev, bio }));
               }}
               className={cn(
-                'bg-surface text-ink placeholder:text-ink-muted/70 focus-visible:outline-etown-blue w-full rounded-xl border px-3.5 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-1',
-                errors.bio ? 'border-etown-red' : 'border-etown-gray',
+                'text-etown-navy placeholder:text-ink-muted focus-visible:outline-jay-sky w-full rounded-xl border bg-white/[0.05] px-3.5 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-1',
+                errors.bio ? 'border-etown-red' : 'border-white/14',
               )}
             />
             {errors.bio ? (
@@ -140,7 +140,7 @@ export function ProfileHabitsForm({
           />
         </div>
 
-        <div className="space-y-4 border-t border-slate-100 pt-5">
+        <div className="space-y-4 border-t border-white/10 pt-5">
           <div>
             <h2 className="font-display text-etown-navy text-base font-bold">Living Habits</h2>
             <p className="text-ink-muted text-xs">
@@ -224,7 +224,7 @@ export function ProfileHabitsForm({
           </p>
         ) : null}
 
-        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-4">
+        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-white/10 pt-4">
           <Button
             type="button"
             variant="secondary"

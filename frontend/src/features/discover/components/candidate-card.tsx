@@ -84,14 +84,14 @@ export function CandidateCard({ candidate, onOpenDetails }: CandidateCardProps) 
       </div>
 
       {topHighlight ? (
-        <div className="border-etown-blue/20 bg-etown-blue/5 flex items-center gap-2 rounded-xl border px-3 py-2">
-          <Sparkles className="text-etown-blue h-4 w-4 shrink-0" aria-hidden="true" />
+        <div className="border-etown-blue/30 bg-etown-blue/15 flex items-center gap-2 rounded-xl border px-3 py-2">
+          <Sparkles className="text-jay-sky h-4 w-4 shrink-0" aria-hidden="true" />
           <p className="text-etown-navy text-xs font-medium">{topHighlight}</p>
         </div>
       ) : null}
 
       {onOpenDetails ? (
-        <div className="flex justify-end border-t border-slate-100 pt-2">
+        <div className="flex justify-end border-t border-white/10 pt-2">
           <Button variant="ghost" size="sm" onClick={onOpenDetails}>
             <Eye className="h-4 w-4" aria-hidden="true" />
             View full profile

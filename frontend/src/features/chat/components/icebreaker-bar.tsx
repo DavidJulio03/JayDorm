@@ -17,7 +17,7 @@ export function IcebreakerBar({ match, onSelectIcebreaker }: IcebreakerBarProps)
       className="border-etown-blue/20 bg-canvas rounded-xl border p-4"
     >
       <div className="flex items-center gap-2">
-        <Sparkles className="text-etown-blue h-4 w-4" aria-hidden="true" />
+        <Sparkles className="text-jay-sky h-4 w-4" aria-hidden="true" />
         <h2 className="font-display text-etown-navy text-sm font-bold">Break the ice</h2>
       </div>
       <p className="text-ink-muted mt-1 text-xs">
@@ -29,7 +29,7 @@ export function IcebreakerBar({ match, onSelectIcebreaker }: IcebreakerBarProps)
             key={prompt}
             type="button"
             onClick={() => onSelectIcebreaker(prompt)}
-            className="border-etown-blue/30 bg-surface text-etown-navy hover:bg-etown-blue/10 focus-visible:outline-etown-blue rounded-xl border px-3 py-2 text-left text-xs font-medium transition-colors focus-visible:outline-2"
+            className="border-jay-sky/25 text-etown-navy hover:bg-etown-blue/20 focus-visible:outline-jay-sky rounded-xl border bg-white/[0.05] px-3 py-2 text-left text-xs font-medium transition-colors focus-visible:outline-2"
           >
             {prompt}
           </button>

@@ -29,7 +29,7 @@ export function ProfilePauseCard({
             {isPaused ? (
               <EyeOff className="text-etown-navy h-4 w-4 shrink-0" aria-hidden="true" />
             ) : (
-              <Eye className="text-etown-blue h-4 w-4 shrink-0" aria-hidden="true" />
+              <Eye className="text-jay-sky h-4 w-4 shrink-0" aria-hidden="true" />
             )}
             <span id={labelId} className="font-display text-etown-navy text-sm font-bold">
               Pause my profile (I found a roommate)
@@ -51,7 +51,7 @@ export function ProfilePauseCard({
           onClick={onToggle}
           className={cn(
             'focus-visible:outline-etown-blue relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full p-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60',
-            isPaused ? 'bg-etown-blue' : 'bg-ink-muted',
+            isPaused ? 'bg-etown-blue' : 'bg-white/25 ring-1 ring-white/20',
           )}
         >
           <span

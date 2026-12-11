@@ -25,7 +25,7 @@ export function ProfileResidenceWeights({ draft, errors, onChange }: ProfileResi
   }
 
   return (
-    <div className="space-y-6 border-t border-slate-100 pt-5">
+    <div className="space-y-6 border-t border-white/10 pt-5">
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -66,8 +66,8 @@ export function ProfileResidenceWeights({ draft, errors, onChange }: ProfileResi
                 className={cn(
                   'focus-visible:outline-etown-blue flex flex-col items-start gap-1 rounded-xl border p-3 text-left transition-colors focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-50',
                   isSelected
-                    ? 'border-etown-blue bg-etown-blue/8'
-                    : 'border-etown-gray/70 bg-surface hover:bg-canvas',
+                    ? 'border-jay-sky/50 bg-etown-blue/20'
+                    : 'border-white/12 bg-white/[0.04] hover:bg-white/[0.08]',
                 )}
               >
                 <span className="flex w-full items-center justify-between gap-2">
@@ -87,7 +87,7 @@ export function ProfileResidenceWeights({ draft, errors, onChange }: ProfileResi
         </div>
       </div>
 
-      <div className="space-y-3 border-t border-slate-100 pt-5">
+      <div className="space-y-3 border-t border-white/10 pt-5">
         <div>
           <h2 className="font-display text-etown-navy text-base font-bold">
             Compatibility Weights
@@ -131,7 +131,7 @@ export function ProfileResidenceWeights({ draft, errors, onChange }: ProfileResi
                   <label htmlFor={sliderId} className="text-etown-navy text-xs font-semibold">
                     {field.label}
                   </label>
-                  <span className="font-display text-etown-blue text-xs font-bold">
+                  <span className="font-display text-jay-sky text-xs font-bold">
                     {normalizedPercent}%
                   </span>
                 </div>

@@ -38,7 +38,7 @@ export function Avatar({ name, src, size = 'md', className }: AvatarProps) {
         height={dimension.px}
         unoptimized
         className={cn(
-          'border-etown-gray/60 shrink-0 rounded-full border object-cover',
+          'shrink-0 rounded-full border border-white/20 object-cover',
           dimension.classes,
           className,
         )}
@@ -51,7 +51,7 @@ export function Avatar({ name, src, size = 'md', className }: AvatarProps) {
       role="img"
       aria-label={name}
       className={cn(
-        'border-etown-blue/20 bg-etown-blue/10 font-display text-etown-navy inline-flex shrink-0 items-center justify-center rounded-full border font-bold',
+        'bg-etown-blue/25 font-display text-etown-navy inline-flex shrink-0 items-center justify-center rounded-full border border-white/18 font-bold',
         dimension.classes,
         className,
       )}

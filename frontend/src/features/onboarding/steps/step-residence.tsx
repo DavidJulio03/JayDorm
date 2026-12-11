@@ -56,8 +56,8 @@ export function StepResidence({ draft, errors, onChange }: StepResidenceProps) {
               className={cn(
                 'focus-visible:outline-etown-blue flex flex-col items-start gap-1.5 rounded-xl border p-3.5 text-left transition-colors focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-50',
                 isSelected
-                  ? 'border-etown-blue bg-etown-blue/8'
-                  : 'border-etown-gray/70 bg-surface hover:bg-canvas',
+                  ? 'border-jay-sky/50 bg-etown-blue/20'
+                  : 'border-white/12 bg-white/[0.04] hover:bg-white/[0.08]',
               )}
             >
               <span className="flex w-full items-center justify-between gap-2">

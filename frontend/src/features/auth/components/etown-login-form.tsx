@@ -94,7 +94,7 @@ export function EtownLoginForm({ onAuthenticated }: EtownLoginFormProps) {
             className="space-y-4"
           >
             <div className="border-jay-sky/40 bg-jay-sky/10 flex items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm">
-              <MailCheck className="text-etown-blue h-4 w-4 shrink-0" aria-hidden="true" />
+              <MailCheck className="text-jay-sky h-4 w-4 shrink-0" aria-hidden="true" />
               <div className="min-w-0">
                 <p className="text-ink-muted text-xs">Sending verification to</p>
                 <p className="text-etown-navy truncate font-semibold">{verifiedTargetEmail}</p>

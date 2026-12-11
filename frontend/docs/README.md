@@ -49,6 +49,6 @@ Cada modificación en `frontend/` requiere obligatoriamente actualizar en el mis
 
 ## Estado Actual del Proyecto
 
-- **Fase actual:** Fase 7 completada (Frontend integral completo — Fases 1 a 7) — Feature `profile` (`/profile`) implementado bajo TDD con correo `@etown.edu` solo lectura, vista previa fiel de tarjeta Discover, edición de hábitos/residencias/pesos con recálculo inmediato de compatibilidad, switch accesible **"Pause my profile (I found a roommate)"** y cierre de sesión, junto con la suite E2E completa de Playwright (`smoke`, `verification-and-onboarding`, `swipe-and-match`, `mutual-chat-gate`) en escritorio y móvil.
+- **Fase actual:** Fase 8 completada (Rediseño Ronda 2 — Fundaciones Dark Glassmorphism, Fix de `Button` y Nuevo `Slider`) — Tokens oscuros calibrados WCAG 2 AA en `src/app/globals.css`, utilidades `.glass-panel`/`.glass-surface`, corrección de alineación horizontal icono+texto en `Button`, nueva primitiva accesible `Slider`, dock móvil flotante glass (`BottomNav`) y rail lateral oscuro (`SidebarNav`).
 - **Módulos completados (`src/features/`):** `auth`, `onboarding`, `discover`, `matches`, `chat` y `profile` (desacoplados mediante `src/domain/` y repositorios intercambiables `mock` / `http`).
-- **Pendientes en frontend:** Ninguno dentro del alcance actual; listo para conectar contra `backend/` cambiando `NEXT_PUBLIC_API_MODE=api`.
+- **Siguiente paso en curso (Ronda 2 UI):** Fase 9 (Rediseño minimalista de `discover` + retratos locales) y Fase 10 (Unificación visual y adopción de `Slider` en Onboarding y Profile).

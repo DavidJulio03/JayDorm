@@ -10,9 +10,9 @@ export type BadgeProps =
   | { variant: 'residence' | 'neutral'; children: ReactNode; className?: string };
 
 const TIER_CLASSES: Record<CompatibilityTier, string> = {
-  high: 'border-match-high/40 bg-match-high/15 text-etown-navy',
-  mid: 'border-match-mid/40 bg-match-mid/15 text-etown-navy',
-  low: 'border-match-low/40 bg-match-low/15 text-etown-navy',
+  high: 'border-match-high/35 bg-match-high/15 text-etown-navy',
+  mid: 'border-match-mid/35 bg-match-mid/15 text-etown-navy',
+  low: 'border-white/15 bg-white/[0.08] text-ink',
 };
 
 function getCompatibilityTier(score: number): CompatibilityTier {
@@ -27,18 +27,18 @@ function getCompatibilityTier(score: number): CompatibilityTier {
 
 export function Badge(props: BadgeProps) {
   const baseClasses =
-    'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold';
+    'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold backdrop-blur-md';
 
   if (props.variant === 'verified') {
     return (
       <span
         className={cn(
           baseClasses,
-          'border-jay-sky/40 bg-jay-sky/20 text-etown-navy',
+          'border-jay-sky/35 bg-jay-sky/15 text-etown-navy',
           props.className,
         )}
       >
-        <ShieldCheck className="text-etown-blue h-3.5 w-3.5" aria-hidden="true" />
+        <ShieldCheck className="text-jay-sky h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         Verified @etown.edu
       </span>
     );
@@ -59,8 +59,8 @@ export function Badge(props: BadgeProps) {
 
   const staticVariantClass =
     props.variant === 'residence'
-      ? 'border-etown-blue/25 bg-etown-blue/10 text-etown-blue'
-      : 'border-etown-gray/80 bg-canvas text-ink-muted';
+      ? 'border-jay-sky/30 bg-etown-blue/25 text-etown-navy'
+      : 'border-white/14 bg-white/[0.06] text-ink';
 
   return (
     <span className={cn(baseClasses, staticVariantClass, props.className)}>{props.children}</span>

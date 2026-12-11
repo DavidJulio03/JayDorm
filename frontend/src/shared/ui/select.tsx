@@ -43,14 +43,14 @@ export function Select({
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         className={cn(
-          'bg-surface text-ink focus-visible:outline-etown-blue w-full rounded-xl border px-3.5 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-1',
-          error ? 'border-etown-red' : 'border-etown-gray',
+          'bg-surface-elevated text-etown-navy focus-visible:outline-jay-sky w-full rounded-xl border px-3.5 py-2.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-1',
+          error ? 'border-etown-red' : 'border-white/14',
           className,
         )}
         {...props}
       >
         {options.map((option) => (
-          <option key={option.value} value={option.value}>
+          <option key={option.value} value={option.value} className="bg-surface text-etown-navy">
             {option.label}
           </option>
         ))}

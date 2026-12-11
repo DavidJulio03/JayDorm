@@ -87,9 +87,9 @@ export function CompatibilityBreakdownPanel({
           ))}
         </ul>
 
-        <div className="border-t border-slate-100 pt-3">
+        <div className="border-t border-white/10 pt-3">
           <div className="flex items-center gap-1.5">
-            <Sparkles className="text-etown-blue h-4 w-4" aria-hidden="true" />
+            <Sparkles className="text-jay-sky h-4 w-4" aria-hidden="true" />
             <h3 className="text-etown-navy text-xs font-bold tracking-wide uppercase">
               Shared highlights
             </h3>
