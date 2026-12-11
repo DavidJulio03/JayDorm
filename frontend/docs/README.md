@@ -49,6 +49,6 @@ Cada modificación en `frontend/` requiere obligatoriamente actualizar en el mis
 
 ## Estado Actual del Proyecto
 
-- **Fase actual:** Fase 8 completada (Rediseño Ronda 2 — Fundaciones Dark Glassmorphism, Fix de `Button` y Nuevo `Slider`) — Tokens oscuros calibrados WCAG 2 AA en `src/app/globals.css`, utilidades `.glass-panel`/`.glass-surface`, corrección de alineación horizontal icono+texto en `Button`, nueva primitiva accesible `Slider`, dock móvil flotante glass (`BottomNav`) y rail lateral oscuro (`SidebarNav`).
+- **Fase actual:** Fase 9 completada (Rediseño Minimalista de Discover + Retratos Locales) — `/discover` presenta ahora un escenario centrado fotográfico sin saturación (retrato local, nombre, `% Match`, badge `@etown.edu` y 4 mini-cards glass clave), filtros colapsables bajo demanda (`Filters`) y desglose completo/bio dentro del modal `Details`.
 - **Módulos completados (`src/features/`):** `auth`, `onboarding`, `discover`, `matches`, `chat` y `profile` (desacoplados mediante `src/domain/` y repositorios intercambiables `mock` / `http`).
-- **Siguiente paso en curso (Ronda 2 UI):** Fase 9 (Rediseño minimalista de `discover` + retratos locales) y Fase 10 (Unificación visual y adopción de `Slider` en Onboarding y Profile).
+- **Siguiente paso en curso (Ronda 2 UI):** Fase 10 — Unificación visual Dark Glassmorphism en Landing, Auth, Onboarding, Matches, Chat y Profile + adopción del nuevo `Slider` en Onboarding y Profile.

@@ -81,7 +81,7 @@ export function buildHabitChips(candidate: DiscoverCandidate): HabitChipItem[] {
     {
       key: 'cleanliness',
       label: 'Cleanliness',
-      value: CLEANLINESS_LABELS[habits.cleanliness],
+      value: `${habits.cleanliness}/5`,
       status: statusByKey.get('cleanliness') ?? 'neutral',
     },
     {
@@ -92,7 +92,7 @@ export function buildHabitChips(candidate: DiscoverCandidate): HabitChipItem[] {
     },
     {
       key: 'residence',
-      label: 'Dorm',
+      label: 'Residence',
       value: formatPrimaryResidence(habits.preferredResidences),
       status: statusByKey.get('residence') ?? 'neutral',
     },

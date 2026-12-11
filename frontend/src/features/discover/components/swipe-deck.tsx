@@ -13,13 +13,12 @@ import {
 import type { DiscoverCandidate } from '@/domain/compatibility';
 import type { SwipeDecision } from '@/domain/match';
 import { getSwipeDirection, SPRING_CARD } from '@/shared/motion';
-import { Avatar, Badge, Button, Card } from '@/shared/ui';
-import { ACADEMIC_YEAR_LABELS } from '../utils/habit-labels';
+import { Button } from '@/shared/ui';
 import { CandidateCard } from './candidate-card';
 
 export interface SwipeDeckProps {
   candidate: DiscoverCandidate;
-  nextCandidate: DiscoverCandidate | null;
+  hasNextCandidate: boolean;
   lastSwipeDirection: SwipeDecision | null;
   isSubmitting: boolean;
   actionError: string | null;
@@ -35,7 +34,6 @@ interface DraggableCardStageProps {
   isSubmitting: boolean;
   onPass: () => void;
   onLike: () => void;
-  onOpenDetails: () => void;
 }
 
 const CARD_VARIANTS: Variants = {
@@ -60,7 +58,6 @@ function DraggableCardStage({
   isSubmitting,
   onPass,
   onLike,
-  onOpenDetails,
 }: DraggableCardStageProps) {
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-220, 0, 220], [-10, 0, 10]);
@@ -100,7 +97,7 @@ function DraggableCardStage({
       <motion.div
         aria-hidden="true"
         style={{ opacity: likeStampOpacity }}
-        className="border-match-high bg-surface text-match-high pointer-events-none absolute top-5 left-5 z-20 rounded-xl border-2 px-3 py-1 text-xs font-extrabold tracking-widest uppercase shadow-xs"
+        className="border-match-high bg-surface text-match-high pointer-events-none absolute top-16 left-5 z-20 rounded-xl border-2 px-3 py-1 text-xs font-extrabold tracking-widest uppercase shadow-md"
       >
         MATCH
       </motion.div>
@@ -108,19 +105,19 @@ function DraggableCardStage({
       <motion.div
         aria-hidden="true"
         style={{ opacity: passStampOpacity }}
-        className="border-etown-red bg-surface text-etown-red pointer-events-none absolute top-5 right-5 z-20 rounded-xl border-2 px-3 py-1 text-xs font-extrabold tracking-widest uppercase shadow-xs"
+        className="border-etown-red bg-surface text-etown-red pointer-events-none absolute top-16 right-5 z-20 rounded-xl border-2 px-3 py-1 text-xs font-extrabold tracking-widest uppercase shadow-md"
       >
         PASS
       </motion.div>
 
-      <CandidateCard candidate={candidate} onOpenDetails={onOpenDetails} />
+      <CandidateCard candidate={candidate} />
     </motion.div>
   );
 }
 
 export function SwipeDeck({
   candidate,
-  nextCandidate,
+  hasNextCandidate,
   lastSwipeDirection,
   isSubmitting,
   actionError,
@@ -131,30 +128,13 @@ export function SwipeDeck({
   const shouldReduceMotion = Boolean(useReducedMotion());
 
   return (
-    <div className="space-y-4">
-      <div className="relative">
-        {nextCandidate ? (
+    <div className="space-y-5">
+      <div className="relative pb-2">
+        {hasNextCandidate ? (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-3 -bottom-2.5 z-0 translate-y-1 opacity-100"
-          >
-            <Card className="border-etown-gray/70 bg-canvas p-4">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <Avatar name={nextCandidate.profile.fullName} size="sm" />
-                  <div>
-                    <p className="text-etown-navy text-xs font-bold">
-                      {nextCandidate.profile.fullName}
-                    </p>
-                    <p className="text-ink-muted text-[11px]">
-                      Up next · {ACADEMIC_YEAR_LABELS[nextCandidate.profile.academicYear]}
-                    </p>
-                  </div>
-                </div>
-                <Badge variant="compatibility" score={nextCandidate.compatibility.totalScore} />
-              </div>
-            </Card>
-          </div>
+            className="glass-surface pointer-events-none absolute inset-x-5 bottom-0 z-0 h-16 rounded-3xl opacity-70"
+          />
         ) : null}
 
         <AnimatePresence initial={false} custom={lastSwipeDirection} mode="popLayout">
@@ -166,7 +146,6 @@ export function SwipeDeck({
             isSubmitting={isSubmitting}
             onPass={onPass}
             onLike={onLike}
-            onOpenDetails={onOpenDetails}
           />
         </AnimatePresence>
       </div>
@@ -177,13 +156,13 @@ export function SwipeDeck({
         </p>
       ) : null}
 
-      <div className="flex items-center justify-center gap-3 pt-1">
+      <div className="flex items-center justify-center gap-3">
         <Button
           variant="secondary"
           size="lg"
           onClick={onPass}
           disabled={isSubmitting}
-          className="border-etown-red/40 text-etown-navy hover:bg-etown-red/5 flex-1 sm:flex-initial"
+          className="border-etown-red/35 flex-1 hover:border-red-400/50 hover:bg-red-500/15"
         >
           <X className="text-etown-red h-4 w-4" aria-hidden="true" />
           Pass
@@ -194,9 +173,9 @@ export function SwipeDeck({
           size="lg"
           onClick={onOpenDetails}
           disabled={isSubmitting}
-          className="flex-1 sm:flex-initial"
+          className="flex-1"
         >
-          <Info className="h-4 w-4" aria-hidden="true" />
+          <Info className="text-jay-sky h-4 w-4" aria-hidden="true" />
           Details
         </Button>
 
@@ -205,7 +184,7 @@ export function SwipeDeck({
           size="lg"
           onClick={onLike}
           isLoading={isSubmitting}
-          className="flex-1 sm:flex-initial"
+          className="flex-1"
         >
           <Heart className="h-4 w-4" aria-hidden="true" />
           Like

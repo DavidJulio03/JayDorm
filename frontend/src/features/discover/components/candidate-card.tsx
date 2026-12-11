@@ -1,103 +1,114 @@
-import { CheckCircle2, Eye, Sparkles } from 'lucide-react';
-import type { DimensionStatus, DiscoverCandidate } from '@/domain/compatibility';
-import { Avatar, Badge, Button, Card } from '@/shared/ui';
+import Image from 'next/image';
+import { Building2, Moon, Sparkles, Volume2, type LucideIcon } from 'lucide-react';
+import type { DimensionKey, DimensionStatus, DiscoverCandidate } from '@/domain/compatibility';
+import { Badge, Card } from '@/shared/ui';
 import { cn } from '@/shared/utils/cn';
-import {
-  ACADEMIC_YEAR_LABELS,
-  buildHabitChips,
-  formatPrimaryResidence,
-} from '../utils/habit-labels';
+import { buildHabitChips } from '../utils/habit-labels';
 
 export interface CandidateCardProps {
   candidate: DiscoverCandidate;
-  onOpenDetails?: () => void;
 }
 
-const CHIP_STATUS_CLASSES: Record<DimensionStatus, string> = {
-  aligned: 'border-match-high/35 bg-match-high/15 text-etown-navy',
-  neutral: 'border-match-mid/35 bg-match-mid/15 text-etown-navy',
-  friction: 'border-etown-red/30 bg-etown-red/10 text-etown-navy',
+const CHIP_ICON_MAP: Record<DimensionKey, LucideIcon> = {
+  sleep: Moon,
+  cleanliness: Sparkles,
+  noise: Volume2,
+  residence: Building2,
 };
 
-export function CandidateCard({ candidate, onOpenDetails }: CandidateCardProps) {
+const DOT_STATUS_CLASSES: Record<DimensionStatus, string> = {
+  aligned: 'bg-match-high shadow-[0_0_8px_rgba(52,211,153,0.6)]',
+  neutral: 'bg-match-mid shadow-[0_0_8px_rgba(251,191,36,0.5)]',
+  friction: 'bg-etown-red shadow-[0_0_8px_rgba(248,113,113,0.5)]',
+};
+
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) {
+    return '?';
+  }
+  return `${parts[0]?.[0] ?? ''}${parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? '') : ''}`.toUpperCase();
+}
+
+export function CandidateCard({ candidate }: CandidateCardProps) {
   const { profile, compatibility } = candidate;
   const chips = buildHabitChips(candidate);
-  const topHighlight = compatibility.highlights[0];
-  const secondaryDorms = profile.habits.preferredResidences
-    .slice(1)
-    .map((id) => formatPrimaryResidence([id]));
 
   return (
     <Card
       as="article"
       aria-label={`${profile.fullName} roommate profile`}
-      className="border-etown-gray/80 bg-surface flex flex-col gap-4 shadow-sm"
+      className="overflow-hidden border-white/12 p-0 sm:p-0"
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3.5">
-          <Avatar name={profile.fullName} src={profile.avatarUrl} size="lg" />
-          <div className="min-w-0">
-            <h2 className="font-display text-etown-navy truncate text-xl font-bold">
-              {profile.fullName}
-            </h2>
-            <p className="text-ink-muted text-sm font-medium">
-              {ACADEMIC_YEAR_LABELS[profile.academicYear]} · {profile.major}
-            </p>
-            <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-              {profile.emailVerified ? <Badge variant="verified" /> : null}
-              <Badge variant="residence">
-                {formatPrimaryResidence(profile.habits.preferredResidences)}
-              </Badge>
-            </div>
-          </div>
-        </div>
-
-        <Badge variant="compatibility" score={compatibility.totalScore} className="shrink-0" />
-      </div>
-
-      {secondaryDorms.length > 0 ? (
-        <p className="text-ink-muted text-xs font-medium">
-          Also open to: <span className="text-etown-navy">{secondaryDorms.join(', ')}</span>
-        </p>
-      ) : null}
-
-      <p className="text-ink line-clamp-3 text-sm leading-relaxed">{profile.bio}</p>
-
-      <div className="grid grid-cols-2 gap-2.5" aria-label="Compatibility dimensions">
-        {chips.map((chip) => (
+      <div className="bg-surface-elevated relative aspect-[4/4.2] w-full overflow-hidden">
+        {profile.avatarUrl ? (
+          <Image
+            src={profile.avatarUrl}
+            alt={profile.fullName}
+            fill
+            unoptimized
+            priority
+            className="object-cover object-top"
+          />
+        ) : (
           <div
-            key={chip.key}
-            className={cn(
-              'rounded-xl border px-3 py-2 text-left transition-colors',
-              CHIP_STATUS_CLASSES[chip.status],
-            )}
+            role="img"
+            aria-label={profile.fullName}
+            className="from-etown-blue/40 via-surface-elevated to-canvas font-display text-etown-navy flex h-full w-full items-center justify-center bg-gradient-to-br text-6xl font-extrabold tracking-tight"
           >
-            <div className="flex items-center justify-between gap-1 text-[11px] font-semibold tracking-wide uppercase">
-              <span>{chip.label}</span>
-              {chip.status === 'aligned' ? (
-                <CheckCircle2 className="text-match-high h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              ) : null}
-            </div>
-            <p className="text-etown-navy mt-0.5 truncate text-xs font-semibold">{chip.value}</p>
+            {getInitials(profile.fullName)}
           </div>
-        ))}
+        )}
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070d] via-[#05070d]/30 to-black/40"
+        />
+
+        <div className="absolute inset-x-4 top-4 flex flex-wrap items-center justify-between gap-2">
+          {profile.emailVerified ? (
+            <Badge
+              variant="verified"
+              className="border-jay-sky/45 bg-surface/90 text-etown-navy shadow-md"
+            />
+          ) : (
+            <span />
+          )}
+
+          <Badge
+            variant="compatibility"
+            score={compatibility.totalScore}
+            className="bg-surface/90 text-etown-navy border-white/20 shadow-lg"
+          />
+        </div>
+
+        <div className="absolute inset-x-5 bottom-4">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-3xl">
+            {profile.fullName}
+          </h2>
+        </div>
       </div>
 
-      {topHighlight ? (
-        <div className="border-etown-blue/30 bg-etown-blue/15 flex items-center gap-2 rounded-xl border px-3 py-2">
-          <Sparkles className="text-jay-sky h-4 w-4 shrink-0" aria-hidden="true" />
-          <p className="text-etown-navy text-xs font-medium">{topHighlight}</p>
-        </div>
-      ) : null}
-
-      {onOpenDetails ? (
-        <div className="flex justify-end border-t border-white/10 pt-2">
-          <Button variant="ghost" size="sm" onClick={onOpenDetails}>
-            <Eye className="h-4 w-4" aria-hidden="true" />
-            View full profile
-          </Button>
-        </div>
-      ) : null}
+      <div className="grid grid-cols-2 gap-2.5 p-4" aria-label="Key compatibility highlights">
+        {chips.map((chip) => {
+          const Icon = CHIP_ICON_MAP[chip.key];
+          return (
+            <div key={chip.key} className="glass-surface rounded-2xl px-3.5 py-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-ink-muted inline-flex items-center gap-1.5 text-xs font-medium">
+                  <Icon className="text-jay-sky h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  {chip.label}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={cn('h-2 w-2 shrink-0 rounded-full', DOT_STATUS_CLASSES[chip.status])}
+                />
+              </div>
+              <p className="text-etown-navy mt-1 truncate text-sm font-semibold">{chip.value}</p>
+            </div>
+          );
+        })}
+      </div>
     </Card>
   );
 }

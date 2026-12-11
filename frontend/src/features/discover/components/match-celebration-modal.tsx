@@ -18,7 +18,7 @@ export function MatchCelebrationModal({ match, onKeepExploring }: MatchCelebrati
     >
       {match ? (
         <div className="space-y-4">
-          <div className="border-match-high/30 bg-match-high/10 flex items-center gap-3 rounded-2xl border p-4">
+          <div className="border-match-high/35 bg-match-high/15 flex items-center gap-3 rounded-2xl border p-4">
             <Avatar name={match.peer.fullName} src={match.peer.avatarUrl} size="lg" />
             <div className="min-w-0">
               <p className="font-display text-etown-navy truncate text-lg font-bold">
@@ -38,7 +38,7 @@ export function MatchCelebrationModal({ match, onKeepExploring }: MatchCelebrati
           </p>
 
           {match.sharedHighlights.length > 0 ? (
-            <div className="border-etown-gray/50 bg-canvas rounded-xl border p-3.5">
+            <div className="glass-surface rounded-2xl p-3.5">
               <div className="flex items-center gap-1.5">
                 <Sparkles className="text-jay-sky h-4 w-4" aria-hidden="true" />
                 <h3 className="text-etown-navy text-xs font-bold tracking-wide uppercase">

@@ -27,8 +27,8 @@ function parseScoreText(text: string | null): number {
   return match ? Number(match[1]) : -1;
 }
 
-describe('Discover compatibility swipe deck flow (user & a11y POV)', () => {
-  it('ranks candidates strictly descending by compatibility, displays all 4 dimensions, exhausts deck cleanly, and passes axe-core', async () => {
+describe('Discover minimalist photo-first compatibility swipe deck (user & a11y POV)', () => {
+  it('displays photo, name, % match, and 4 key cards without clutter, ranked strictly descending', async () => {
     const user = userEvent.setup();
     const { container } = await renderDiscover();
 
@@ -36,18 +36,31 @@ describe('Discover compatibility swipe deck flow (user & a11y POV)', () => {
       await screen.findByRole('heading', { name: 'Elena Rodriguez', level: 2 }),
     ).toBeInTheDocument();
 
-    const activeCard = screen.getByRole('article', { name: /elena rodriguez/i });
+    const activeCard = screen.getByRole('article', { name: /elena rodriguez roommate profile/i });
+    expect(within(activeCard).getByRole('img', { name: 'Elena Rodriguez' })).toBeInTheDocument();
     expect(within(activeCard).getByText('95% Match')).toBeInTheDocument();
     expect(within(activeCard).getByText(/verified @etown\.edu/i)).toBeInTheDocument();
-    expect(within(activeCard).getAllByText('Myer Hall').length).toBeGreaterThanOrEqual(1);
 
-    const breakdownPanel = screen.getByRole('complementary', {
-      name: /compatibility breakdown/i,
-    });
-    expect(within(breakdownPanel).getByText('Sleep Schedule')).toBeInTheDocument();
-    expect(within(breakdownPanel).getByText('Cleanliness')).toBeInTheDocument();
-    expect(within(breakdownPanel).getByText('Noise & Guests')).toBeInTheDocument();
-    expect(within(breakdownPanel).getByText('Preferred Residence')).toBeInTheDocument();
+    // Minimalist key cards on the main card
+    expect(within(activeCard).getByText('Sleep')).toBeInTheDocument();
+    expect(within(activeCard).getByText('Early Bird')).toBeInTheDocument();
+    expect(within(activeCard).getByText('Cleanliness')).toBeInTheDocument();
+    expect(within(activeCard).getByText('5/5')).toBeInTheDocument();
+    expect(within(activeCard).getByText('Noise')).toBeInTheDocument();
+    expect(within(activeCard).getByText('Quiet')).toBeInTheDocument();
+    expect(within(activeCard).getByText('Residence')).toBeInTheDocument();
+    expect(within(activeCard).getByText('Myer Hall')).toBeInTheDocument();
+
+    // Heavy details and side panel stay out of the main card view
+    expect(
+      within(activeCard).queryByText(/looking forward to overlooking the dell/i),
+    ).not.toBeInTheDocument();
+    expect(
+      within(activeCard).queryByRole('button', { name: /view full profile/i }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('complementary', { name: /compatibility breakdown/i }),
+    ).not.toBeInTheDocument();
 
     await expectNoA11yViolations(container);
 
@@ -114,7 +127,6 @@ describe('Discover compatibility swipe deck flow (user & a11y POV)', () => {
       await screen.findByRole('heading', { name: 'Elena Rodriguez', level: 2 }),
     ).toBeInTheDocument();
 
-    // Pass Elena and Noah to reach non-mutual Sofia Chen
     await user.click(screen.getByRole('button', { name: /^pass$/i }));
     await screen.findByRole('heading', { name: 'Noah Bennett', level: 2 });
     await user.click(screen.getByRole('button', { name: /^pass$/i }));
@@ -165,7 +177,7 @@ describe('Discover compatibility swipe deck flow (user & a11y POV)', () => {
     ).toBeInTheDocument();
   });
 
-  it('opens candidate details via button or ArrowUp, suppresses deck shortcuts while open, and restores focus on Escape', async () => {
+  it('reveals full bio, Etown residences, and 4-dimension breakdown inside Details modal, suppresses shortcuts, and restores focus', async () => {
     const user = userEvent.setup();
     const { container } = await renderDiscover();
 
@@ -180,12 +192,18 @@ describe('Discover compatibility swipe deck flow (user & a11y POV)', () => {
     expect(
       within(dialog).getByText(/early riser, organized study space, and looking forward/i),
     ).toBeInTheDocument();
-    expect(within(dialog).getByText(/myer residence hall/i)).toBeInTheDocument();
+    expect(within(dialog).getByText('Myer Residence Hall')).toBeInTheDocument();
     expect(within(dialog).getByText(/founders residence hall/i)).toBeInTheDocument();
+    const breakdownSection = within(dialog).getByRole('region', {
+      name: /compatibility breakdown/i,
+    });
+    expect(within(breakdownSection).getByText('Sleep Schedule')).toBeInTheDocument();
+    expect(within(breakdownSection).getByText('Cleanliness')).toBeInTheDocument();
+    expect(within(breakdownSection).getByText('Noise & Guests')).toBeInTheDocument();
+    expect(within(breakdownSection).getByText('Preferred Residence')).toBeInTheDocument();
 
     await expectNoA11yViolations(container);
 
-    // Keyboard shortcuts should not swipe while modal is open
     await user.keyboard('{ArrowLeft}');
     expect(screen.getByRole('dialog', { name: /elena rodriguez/i })).toBeInTheDocument();
 
@@ -194,19 +212,25 @@ describe('Discover compatibility swipe deck flow (user & a11y POV)', () => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
     expect(detailsButton).toHaveFocus();
-    expect(screen.getByRole('heading', { name: 'Elena Rodriguez', level: 2 })).toBeInTheDocument();
 
     await user.keyboard('{ArrowUp}');
     expect(await screen.findByRole('dialog', { name: /elena rodriguez/i })).toBeInTheDocument();
   });
 
-  it('filters by score, year, and Etown residence, protects select inputs from shortcuts, and resets cleanly', async () => {
+  it('keeps filters collapsed by default behind the Filters toggle, applies filters cleanly, protects selects, and resets', async () => {
     const user = userEvent.setup();
     const { container } = await renderDiscover();
 
     expect(
       await screen.findByRole('heading', { name: 'Elena Rodriguez', level: 2 }),
     ).toBeInTheDocument();
+
+    const filtersToggle = screen.getByRole('button', { name: /filters/i });
+    expect(filtersToggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByLabelText(/minimum match/i)).not.toBeInTheDocument();
+
+    await user.click(filtersToggle);
+    expect(filtersToggle).toHaveAttribute('aria-expanded', 'true');
 
     const minMatchSelect = screen.getByLabelText(/minimum match/i);
     const yearSelect = screen.getByLabelText(/academic year/i);
@@ -231,7 +255,6 @@ describe('Discover compatibility swipe deck flow (user & a11y POV)', () => {
       await screen.findByRole('heading', { name: 'Sofia Chen', level: 2 }),
     ).toBeInTheDocument();
 
-    // ArrowLeft while select is focused must not pass Sofia
     expect(residenceSelect).toHaveFocus();
     await user.keyboard('{ArrowLeft}');
     expect(screen.getByRole('heading', { name: 'Sofia Chen', level: 2 })).toBeInTheDocument();

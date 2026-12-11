@@ -16,6 +16,18 @@
 
 ---
 
+## [2026-12-10] Fase 9 — Rediseño Minimalista de Discover y Retratos Locales (TDD)
+
+- **Resumen:** Se rediseñó `/discover` bajo TDD estricto para eliminar la saturación visual al buscar roommate: la tarjeta principal centra la fotografía universitaria local (`public/avatars/*.png`), nombre, `% Match`, badge `@etown.edu` y 4 mini-cards glass con punto semántico (`Sleep`, `Cleanliness`, `Noise`, `Residence`). El panel lateral permanente fue eliminado trasladando el desglose detallado de 4 dimensiones (`CompatibilityBreakdownPanel`) y biografía dentro del modal `Details`, y los filtros quedaron ocultos de forma colapsable detrás del botón `Filters`.
+- **Archivos creados/actualizados:**
+  - `public/avatars/{maya,elena,noah,chloe,liam,sofia,ethan}.png`
+  - `src/lib/repositories/mock-seed.ts`
+  - `src/features/discover/utils/habit-labels.ts`
+  - `src/features/discover/components/{candidate-card,swipe-deck,discover-filters-bar,compatibility-breakdown-panel,candidate-detail-modal,match-celebration-modal,discover-workspace}.tsx`
+  - `tests/integration/discover.flow.test.tsx`
+  - `docs/features/discover.md`, `docs/FILE_CATALOG.md`, `docs/README.md`, `docs/CHANGELOG.md`
+- **Verificación:** `pnpm format`, `pnpm test` (ESLint `--max-warnings=0`, Prettier `--check .`, `tsc --noEmit`, Vitest con `axe-core` y guardias arquitectónicos), `pnpm build` y `pnpm test:e2e`.
+
 ## [2026-12-10] Fase 8 — Fundaciones Dark Glassmorphism, Fix de `Button` y Nuevo `Slider` (TDD)
 
 - **Resumen:** Se aplicó el sistema Dark Glassmorphism calibrado a WCAG 2 AA sobre lienzo `#05070D` en `src/app/globals.css` y todas las primitivas `src/shared/ui/` y `src/shared/layout/` (incluyendo `SidebarNav` lateral y dock móvil flotante `BottomNav`). Se corrigió el bug de apilamiento vertical de iconos en `Button` eliminando el `<span>` intermedio no flex, se creó la primitiva accesible `Slider` bajo TDD y se actualizaron divisores/contrastes mínimos en features existentes.

@@ -46,8 +46,8 @@ export function DiscoverFiltersBar({
     : `Showing ${totalCount} ranked ${totalCount === 1 ? 'candidate' : 'candidates'}`;
 
   return (
-    <Card as="section" aria-label="Filter roommate candidates" className="p-4">
-      <div className="grid gap-3 md:grid-cols-3">
+    <Card as="section" aria-label="Filter roommate candidates" className="rounded-2xl p-4 sm:p-4">
+      <div className="grid gap-3 sm:grid-cols-3">
         <Select
           label="Preferred residence"
           value={filters.residence}
@@ -85,7 +85,7 @@ export function DiscoverFiltersBar({
         />
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
         <p className="text-ink-muted text-xs font-medium">{countLabel}</p>
         {filtersActive && totalCount > 0 ? (
           <Button variant="ghost" size="sm" onClick={onReset}>

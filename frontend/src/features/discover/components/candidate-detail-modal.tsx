@@ -4,12 +4,12 @@ import { Avatar, Badge, Button, Modal } from '@/shared/ui';
 import {
   ACADEMIC_YEAR_LABELS,
   CLEANLINESS_LABELS,
-  DIMENSION_LABELS,
   formatResidenceList,
   GUESTS_POLICY_LABELS,
   NOISE_LEVEL_LABELS,
   SLEEP_SCHEDULE_LABELS,
 } from '../utils/habit-labels';
+import { CompatibilityBreakdownPanel } from './compatibility-breakdown-panel';
 
 export interface CandidateDetailModalProps {
   candidate: DiscoverCandidate | null;
@@ -53,7 +53,7 @@ export function CandidateDetailModal({
 
           <p className="text-ink text-sm leading-relaxed">{candidate.profile.bio}</p>
 
-          <div className="border-etown-gray/50 bg-canvas rounded-xl border p-3.5">
+          <div className="glass-surface rounded-2xl p-3.5">
             <div className="flex items-center gap-1.5">
               <Home className="text-jay-sky h-4 w-4" aria-hidden="true" />
               <h3 className="text-etown-navy text-xs font-bold tracking-wide uppercase">
@@ -70,7 +70,7 @@ export function CandidateDetailModal({
           </div>
 
           <dl className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            <div className="border-etown-gray/50 rounded-xl border p-3">
+            <div className="glass-surface rounded-xl p-3">
               <dt className="text-ink-muted text-xs font-semibold uppercase">Sleep & Lighting</dt>
               <dd className="text-etown-navy mt-0.5 text-sm font-semibold">
                 {SLEEP_SCHEDULE_LABELS[candidate.profile.habits.sleepSchedule]}
@@ -79,19 +79,19 @@ export function CandidateDetailModal({
                   : ' · Flexible with lights/alarms'}
               </dd>
             </div>
-            <div className="border-etown-gray/50 rounded-xl border p-3">
+            <div className="glass-surface rounded-xl p-3">
               <dt className="text-ink-muted text-xs font-semibold uppercase">Cleanliness</dt>
               <dd className="text-etown-navy mt-0.5 text-sm font-semibold">
                 {CLEANLINESS_LABELS[candidate.profile.habits.cleanliness]}
               </dd>
             </div>
-            <div className="border-etown-gray/50 rounded-xl border p-3">
+            <div className="glass-surface rounded-xl p-3">
               <dt className="text-ink-muted text-xs font-semibold uppercase">Noise Level</dt>
               <dd className="text-etown-navy mt-0.5 text-sm font-semibold">
                 {NOISE_LEVEL_LABELS[candidate.profile.habits.noiseLevel]}
               </dd>
             </div>
-            <div className="border-etown-gray/50 rounded-xl border p-3">
+            <div className="glass-surface rounded-xl p-3">
               <dt className="text-ink-muted text-xs font-semibold uppercase">Guests Policy</dt>
               <dd className="text-etown-navy mt-0.5 text-sm font-semibold">
                 {GUESTS_POLICY_LABELS[candidate.profile.habits.guestsPolicy]}
@@ -99,22 +99,10 @@ export function CandidateDetailModal({
             </div>
           </dl>
 
-          <div className="border-t border-white/10 pt-3">
-            <h3 className="text-ink-muted text-xs font-bold tracking-wide uppercase">
-              Dimension Scores
-            </h3>
-            <ul className="mt-2 grid grid-cols-2 gap-2 text-xs">
-              {candidate.compatibility.dimensions.map((dimension) => (
-                <li
-                  key={dimension.key}
-                  className="text-etown-navy flex justify-between font-medium"
-                >
-                  <span>{DIMENSION_LABELS[dimension.key]}</span>
-                  <span className="font-bold">{dimension.score}%</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <CompatibilityBreakdownPanel
+            candidateName={candidate.profile.fullName}
+            compatibility={candidate.compatibility}
+          />
 
           <div className="flex flex-wrap justify-end gap-2 border-t border-white/10 pt-3">
             <Button variant="secondary" size="sm" onClick={onPass} disabled={isSubmitting}>

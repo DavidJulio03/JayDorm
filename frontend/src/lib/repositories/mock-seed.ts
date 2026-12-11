@@ -19,6 +19,7 @@ export const RETURNING_STUDENT_PROFILE: StudentProfile = {
   academicYear: 'sophomore',
   major: 'Computer Science',
   bio: 'Pre-med minor who loves morning coffee at the Jay Lounge, quiet weekday nights, and organized shared desks.',
+  avatarUrl: '/avatars/maya.png',
   habits: {
     sleepSchedule: 'early-bird',
     lightAndAlarmSensitive: true,
@@ -41,6 +42,7 @@ export const MOCK_PEERS: readonly StudentProfile[] = [
     academicYear: 'sophomore',
     major: 'Occupational Therapy',
     bio: 'Early riser, organized study space, and looking forward to overlooking The Dell in Myer Hall.',
+    avatarUrl: '/avatars/elena.png',
     habits: {
       sleepSchedule: 'early-bird',
       lightAndAlarmSensitive: true,
@@ -61,6 +63,7 @@ export const MOCK_PEERS: readonly StudentProfile[] = [
     academicYear: 'freshman',
     major: 'Mechanical Engineering',
     bio: 'Balanced weekday schedule, tidy kitchen habits, and enjoys campus robotics club meetings.',
+    avatarUrl: '/avatars/noah.png',
     habits: {
       sleepSchedule: 'balanced',
       lightAndAlarmSensitive: false,
@@ -81,6 +84,7 @@ export const MOCK_PEERS: readonly StudentProfile[] = [
     academicYear: 'sophomore',
     major: 'Biology',
     bio: 'Honors student who keeps snacks stocked, loves calm playlists while studying, and values communication.',
+    avatarUrl: '/avatars/chloe.png',
     habits: {
       sleepSchedule: 'early-bird',
       lightAndAlarmSensitive: false,
@@ -101,6 +105,7 @@ export const MOCK_PEERS: readonly StudentProfile[] = [
     academicYear: 'senior',
     major: 'Finance',
     bio: 'Upperclassman aiming for Vera Hackman Apartments, loves meal prepping on Sundays and late gym sessions.',
+    avatarUrl: '/avatars/liam.png',
     habits: {
       sleepSchedule: 'night-owl',
       lightAndAlarmSensitive: false,
@@ -121,6 +126,7 @@ export const MOCK_PEERS: readonly StudentProfile[] = [
     academicYear: 'junior',
     major: 'Data Science',
     bio: 'Prefer The Quads for cooking with friends on Saturdays while keeping weeknights calm for coursework.',
+    avatarUrl: '/avatars/sofia.png',
     habits: {
       sleepSchedule: 'balanced',
       lightAndAlarmSensitive: true,
@@ -141,6 +147,7 @@ export const MOCK_PEERS: readonly StudentProfile[] = [
     academicYear: 'freshman',
     major: 'Communications',
     bio: 'Campus radio DJ looking for an easygoing Brinser suite where everyone communicates openly.',
+    avatarUrl: '/avatars/ethan.png',
     habits: {
       sleepSchedule: 'night-owl',
       lightAndAlarmSensitive: false,
